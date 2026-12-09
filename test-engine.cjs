@@ -154,3 +154,68 @@ test("finite input bounds reject overly long values and ambiguous mapped columns
   const p=E.parseCSV("Date,Description,Amount\n2026-01-03,A,-1");
   assert.throws(()=>E.analyze(p,{...E.suggest(p.headers),merchant:0,sign:"negative"}),/distinct/);
 });
+
+test("a bare processor or support phone is never projected as one merchant",()=>{
+  const names=["PAYPAL *402-935-7733","PAYPAL INST XFER","SQ *GOSQ.COM","PAYPAL *STUDIO 54","SQ *STUDIO 12"];
+  const rows=["2026-01-02","2026-02-02","2026-03-02"].flatMap(d=>names.map(n=>[d,n,-10].join(",")));
+  const r=custom(rows);
+  assert.equal(r.expenses,15);
+  assert.deepEqual(r.recurring.map(x=>x.merchant).sort(),["PAYPAL STUDIO 54","SQ STUDIO 12"]);
+  assert.equal(r.duplicates.length,0);
+});
+
+test("statement currency signs before or after the symbol preserve direction exactly once",()=>{
+  for(const [text,cents] of [["$-19.23",-1923],["$+19.23",1923],["($19.23)",-1923],["-$19.23",-1923]]){
+    assert.equal(E.moneyCents(text),cents);
+  }
+  for(const text of ["-$-19.23","+$-19.23","($-19.23)","(+19.23)"]){
+    assert.throws(()=>E.moneyCents(text));
+  }
+});
+
+test("a trade with a purchase action and symbol cannot become a brokerage card subscription",()=>{
+  const header="Date,Action,Symbol,Description,Quantity,Price,Fees & Comm,Amount";
+  const rows=["01/05/2026","02/05/2026","03/05/2026"].flatMap(d=>[
+    [d,"Purchase","FUND","Sample Index Fund",1,50,"",-50].join(","),
+    [d,"Visa Debit","","Community Gym","","","",-25].join(",")
+  ]);
+  const r=run([header,...rows].join("\n"));
+  assert.equal(r.expenses,3);
+  assert.equal(r.skipped.length,3);
+  assert.equal(r.annual,30000);
+  assert.equal(r.recurring[0].merchant,"COMMUNITY GYM");
+});
+
+test("a later settled brokerage trade establishes the statement end for stale card charges",()=>{
+  const csv=["Date,Action,Symbol,Description,Quantity,Price,Fees & Comm,Amount",
+    ...["01/05/2025","02/05/2025","03/05/2025"].map(d=>d+",Visa Debit,,Community Gym,,,,-25"),
+    "11/05/2026,Buy,FUND,Sample Index Fund,1,50,,-50"].join("\n");
+  const r=run(csv);
+  assert.equal(r.through,"2026-11-05");
+  assert.equal(r.annual,0);
+});
+
+test("multi-account brokerage exports must be separated before grouping merchants",()=>{
+  const file="Run Date,Account,Action,Symbol,Description,Amount\n01/02/2026,Cash A,Debit Card Purchase,,Community Gym,-10\n01/03/2026,Cash B,Debit Card Purchase,,Community Gym,-10";
+  assert.throws(()=>run(file),/one brokerage account/);
+});
+
+test("two unlabeled annual visits at unrelated prices do not project an annual subscription",()=>{
+  const r=custom(["2025-05-10,Corner Store,-12.10","2026-05-10,Corner Store,-179.03"]);
+  assert.equal(r.annual,0);
+  assert.equal(r.hikes.length,0);
+  const verified=custom(["2025-05-10,Corner Store annual renewal,-12.10","2026-05-10,Corner Store annual renewal,-15"]);
+  assert.equal(verified.annual,1500);
+});
+
+test("PayPal memo-only activity cannot duplicate the balance-affecting purchase",()=>{
+  const text=["Date,Time Zone,Name,Type,Status,Currency,Gross,Net,Balance Impact",
+    "01/02/2026,EST,Studio,Subscription Payment,Completed,USD,-15,-15,Debit",
+    "01/02/2026,EST,Studio,Subscription Payment,Completed,USD,-15,-15,Memo",
+    "01/03/2026,EST,Studio,Payment Refund,Completed,USD,15,15,Credit"].join("\n");
+  const r=run(text);
+  assert.equal(r.expenses,1);
+  assert.equal(r.credits,1);
+  assert.equal(r.skipped.length,1);
+  assert.equal(r.duplicates.length,0);
+});
