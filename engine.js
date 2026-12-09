@@ -19,16 +19,21 @@
     let text=String(value ?? "").trim();
     if (!text) throw Error("Missing amount.");
     if (!currencies.has(currency)) throw Error("Choose a supported two-decimal currency.");
-    let negative=false;
-    if (/^\(.*\)$/.test(text)) {negative=true;text=text.slice(1,-1).trim();}
+    const parenthesized=/^\(.*\)$/.test(text);
+    let negative=parenthesized, explicitSign=false;
+    if (parenthesized) text=text.slice(1,-1).trim();
     if (/^[+-]/.test(text)) {
-      if (negative) throw Error("Conflicting signs.");
-      negative=text[0]==="-";text=text.slice(1).trim();
+      if (parenthesized) throw Error("Conflicting signs.");
+      negative=text[0]==="-";explicitSign=true;text=text.slice(1).trim();
     }
     if (currencySymbols[text[0]]) {
       const symbol=currencySymbols[text[0]];
       if (symbol==="dollar" ? !dollarCurrencies.has(currency) : symbol!==currency) throw Error("Currency symbol mismatch.");
       text=text.slice(1).trim();
+      if (/^[+-]/.test(text)){
+        if (parenthesized||explicitSign) throw Error("Conflicting signs.");
+        negative=text[0]==="-";text=text.slice(1).trim();
+      }
     }
     if (!/^(?:\d{1,12}|\d{1,3}(?:,\d{3}){1,3})(?:\.\d{1,2})?$/.test(text))
       throw Error("Amount must use a decimal point and at most two decimal places.");
@@ -194,7 +199,7 @@
   const creditTypes=new Set(["credit","cr","c","refund","return","payment","payment thank you","payment received","payment made","reversal","deposit","credit adjustment","cashback","cash back"]);
   const debitTypes=new Set(["debit","dr","d","charge","sale","purchase","card purchase","purchase transaction","recurring","withdrawal"]);
   function eligibleActivity(bank,type){
-    if(bank==="Fidelity"||bank==="Charles Schwab")return /^(?:purchase|card purchase|debit card purchase|visa purchase|visa debit|visa debit card purchase|checkcard purchase|check card purchase)(?: |$)/.test(type);
+    if(bank==="Fidelity"||bank==="Charles Schwab")return /^(?:card purchase|debit card purchase|visa purchase|visa debit|checkcard purchase|check card purchase)(?: |$)/.test(type);
     if(bank==="Venmo")return /^(?:payment|merchant payment|charge|purchase|venmo card transaction|venmo debit card purchase|venmo card purchase|merchant transaction)$/.test(type);
     if(bank==="Cash App")return /^(?:p2p|payment|card transaction|cash card|cash app card|card purchase|purchase|cash card purchase|cash app card purchase|commerce)$/.test(type);
     if(bank==="SoFi"||bank==="Ally Bank")return !/\b(?:transfer|vault|interest|deposit)\b/.test(type);
@@ -211,7 +216,18 @@
       throw Error("Choose a distinct column for each required field.");
     const at=(row,key)=>row.cells[mapping[key]]??"";
     const normalizedHeaders=parsed.headers.map(norm);
+    const brokerage=mapping.bank==="Fidelity"||mapping.bank==="Charles Schwab";
+    const symbolCol=normalizedHeaders.indexOf("symbol");
+    if(brokerage){
+      for(const label of ["account","account number","account name"]){
+        const index=normalizedHeaders.indexOf(label);
+        if(index<0)continue;
+        const accounts=new Set(parsed.rows.map(r=>(r.cells[index]??"").trim()).filter(Boolean));
+        if(accounts.size>1)throw Error("Export one brokerage account at a time before comparing charges.");
+      }
+    }
     const statusCol=normalizedHeaders.indexOf("status");
+    const balanceImpactCol=mapping.bank==="PayPal"?normalizedHeaders.indexOf("balance impact"):-1;
     const originalCol=normalizedHeaders.indexOf("original description");
     const rawCol=originalCol!==-1?originalCol:normalizedHeaders.findIndex(name=>["description","transaction description"].includes(name));
     const codeCol=mapping.currency;
@@ -229,7 +245,6 @@
         if(codeCol>=0&&at(row,"currency").trim().toUpperCase()!==curr) throw Error("Missing or different currency.");
         if(statusCol>=0 && /^(?:pending|scheduled|declined|voided|failed|denied|cancelled|canceled|reversed|expired|processing)$/i.test(row.cells[statusCol]?.trim()||""))throw Error("Transaction is not settled.");
         const type=norm(at(row,"type"));
-        if(!eligibleActivity(mapping.bank,type))throw Error("Outside the selected account's payment or purchase activity.");
         let dateField=at(row,"date").trim();
         if(mapping.bank==="Venmo"||mapping.bank==="Cash App"){
           dateField=dateField.replace(/[T ](?:[01]?\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:\s*(?:AM|PM|Z|[A-Z]{2,5}|[+-]\d\d:?\d\d))?$/i,"");
@@ -253,6 +268,11 @@
           }else amount=(sign==="negative"?-1:1)*n;
         }
         if(!last||day>last.day)last={date,day};
+        if(balanceImpactCol>=0&&norm(row.cells[balanceImpactCol])==="memo")
+          throw Error("PayPal memo entry has no balance impact.");
+        const symbol=brokerage&&symbolCol>=0?(row.cells[symbolCol]??"").trim():"";
+        if((symbol&&!/^(?:-+|n\/a)$/i.test(symbol))||!eligibleActivity(mapping.bank,type))
+          throw Error("Outside the selected account's payment or purchase activity.");
         if(amount<=0){if(amount<0)credits++;continue;}
         if(!merchant||!desc.trim())throw Error("Missing merchant identity.");
         const raw=rawCol>=0 && row.cells[rawCol]?.trim() ? row.cells[rawCol] : desc;
@@ -273,7 +293,7 @@
       const labelled=series.some(r=>/\b(?:recurring|subscription|autopay|monthly membership|annual renewal)\b/i.test(r.raw));
       if(series.length<(name==="annual"||labelled?2:3)||asof-series.at(-1).day>grace[name])continue;
       const repeatedPrice=series.some((r,i)=>i>0&&r.amount===series[i-1].amount);
-      if(!repeatedPrice&&!labelled&&name!=="annual")continue;
+      if(!repeatedPrice&&!labelled)continue;
       return {name,series};
     }
     return null;
@@ -284,7 +304,9 @@
     for(const r of expenses){
       bySpend.set(r.merchant,exact((bySpend.get(r.merchant)||0)+r.amount));
       // A generic processor or marketplace charge can represent unrelated merchants.
-      if(/^(?:PAYPAL )?APPLE COM BILL(?: |$)|^(?:AMAZON MARKETPLACE|PAYPAL|SQ|SQUARE)$/.test(r.merchant))continue;
+      if(/^(?:PAYPAL )?APPLE COM BILL(?: |$)/.test(r.merchant)
+        ||/^(?:AMAZON MARKETPLACE|SQ|SQUARE|SQ GOSQ COM|SQUARE GOSQ COM)$/.test(r.merchant)
+        ||/^PAYPAL(?: INST XFER| (?:1 ?)?\d{3} ?\d{3} ?\d{4})?$/.test(r.merchant))continue;
       if(!groups.has(r.merchant))groups.set(r.merchant,[]);
       groups.get(r.merchant).push(r);
     }
