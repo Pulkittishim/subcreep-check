@@ -58,8 +58,8 @@
     if(utc.getUTCFullYear()!==y || utc.getUTCMonth()!==m-1 || utc.getUTCDate()!==d) throw Error("Invalid calendar date.");
     return {date:utc.toISOString().slice(0,10),day:Math.floor(utc.getTime()/DAY)};
   }
-  function tokenize(text,delim) {
-    const result=[];let cells=[],field="",quoted=false,closed=false,line=1,start=1,total=0;
+  function tokenize(text,delim,firstLine=1) {
+    const result=[];let cells=[],field="",quoted=false,closed=false,line=firstLine,start=firstLine,total=0;
     function cell(){
       if(cells.length>=180 || ++total>900_000) throw Error("Statement has too many columns or cells.");
       cells.push(field);field="";closed=false;
@@ -85,17 +85,61 @@
     return result;
   }
   const dateLabels=["transaction date","date","trans date","posted date","posting date","post date","clearing date","datetime","run date"];
+  function looksDate(value){
+    return /^(?:\d{4}-\d{1,2}-\d{1,2}|\d{8}|\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4})$/.test(String(value??"").trim());
+  }
+  function statementHeader(cells) {
+    const names=cells.map(norm);
+    return names.some(name=>dateLabels.includes(name)) &&
+      names.some(name=>/^(description|merchant|payee|name|gross|debit|debits|amount|amount total|transaction description|withdrawals)$/.test(name));
+  }
   function pickDelimiter(text){
-    const sample=text.slice(0,12000);let quoted=false,n=[0,0,0],max=[0,0,0];
+    const choices=[",",";","\t"], sample=text.slice(0,12000);
+    const widths=choices.map(()=>new Map());
+    const datedRows=[0,0,0];
+    let start=0,quoted=false,counts=[0,0,0],records=0;
+    function consider(end){
+      const record=sample.slice(start,end);
+      if(!record.trim())return null;
+      records++;
+      for(let k=0;k<choices.length;k++){
+        if(!counts[k])continue;
+        const first=record.slice(0,record.indexOf(choices[k])).trim().replace(/^"(.*)"$/,"$1");
+        if(looksDate(first))datedRows[k]++;
+        if(/date/i.test(record)){
+          try{
+            const [row]=tokenize(record,choices[k]);
+            if(row&&statementHeader(row.cells))return choices[k];
+          }catch{ /* A quote can belong to a different delimiter. */ }
+        }
+        widths[k].set(counts[k],(widths[k].get(counts[k])||0)+1);
+      }
+      return null;
+    }
     for(let i=0;i<sample.length;i++){
       const c=sample[i];
       if(c==='"'){if(quoted&&sample[i+1]==='"')i++;else quoted=!quoted;continue;}
       if(quoted)continue;
-      if(c==="\n"||c==="\r"){n.forEach((v,j)=>max[j]=Math.max(max[j],v));n=[0,0,0];}
-      else if(c===",")n[0]++;else if(c===";")n[1]++;else if(c==="\t")n[2]++;
+      if(c==="\n"||c==="\r"){
+        const found=consider(i);
+        if(found)return found;
+        if(c==="\r"&&sample[i+1]==="\n")i++;
+        start=i+1;counts=[0,0,0];
+        if(records>=32)break;
+      }else{
+        const k=choices.indexOf(c);
+        if(k>=0)counts[k]++;
+      }
     }
-    n.forEach((v,j)=>max[j]=Math.max(max[j],v));
-    return [",",";","\t"][max.indexOf(Math.max(...max))];
+    if(!quoted&&records<32&&sample.length===text.length){
+      const found=consider(sample.length);
+      if(found)return found;
+    }
+    // Stable column counts across records are stronger evidence than punctuation in one memo.
+    const dates=Math.max(...datedRows);
+    if(dates>0 && (dates>=2||records===1) && datedRows.filter(n=>n===dates).length===1)return choices[datedRows.indexOf(dates)];
+    const support=widths.map(histogram=>Math.max(0,...histogram.values()));
+    return choices[support.indexOf(Math.max(...support))];
   }
   function decodeCSV(input){
     if(!(input instanceof ArrayBuffer)&&!(input instanceof Uint8Array))throw Error("Choose a CSV file.");
@@ -108,9 +152,11 @@
   function parseCSV(text){
     if(typeof text!=="string" || text.length>8*1024*1024 || text.includes("\0"))throw Error("Choose a UTF-8 or BOM-marked UTF-16 CSV up to 8 MiB.");
     text=text.replace(/^\uFEFF/,"");
-    const records=tokenize(text,pickDelimiter(text));
+    const declaration=/^sep=([,;\t])(?:\r\n|\r|\n)/i.exec(text);
+    const records=declaration
+      ? tokenize(text.slice(declaration[0].length),declaration[1],2)
+      : tokenize(text,pickDelimiter(text));
     if(!records.length)throw Error("Empty statement.");
-    const looksDate=s=>/^(?:\d{4}-\d{1,2}-\d{1,2}|\d{8}|\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4})$/.test(String(s??"").trim());
     let headers,rows,headerless=false;
     if(looksDate(records[0].cells[0])){
       const width=records[0].cells.length;
@@ -119,8 +165,7 @@
       else headers=Array.from({length:width},(_,i)=>"Column "+(i+1));
       rows=records;headerless=true;
     }else{
-      const headerIndex=records.slice(0,20).findIndex(row=>row.cells.some(c=>dateLabels.includes(norm(c))) &&
-        row.cells.some(c=>/^(description|merchant|payee|name|gross|debit|debits|amount|amount total|transaction description|withdrawals)$/.test(norm(c))));
+      const headerIndex=records.slice(0,20).findIndex(row=>statementHeader(row.cells));
       const index=headerIndex<0?0:headerIndex;
       headers=records[index].cells.map(c=>c.trim());rows=records.slice(index+1);
     }
