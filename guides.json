@@ -1,0 +1,1002 @@
+[
+  {
+    "path": "/chase-csv-subscription-finder/",
+    "title": "Chase CSV subscription finder",
+    "heading": "Find recurring charges in a Chase CSV",
+    "description": "Download Chase account activity and check which merchants keep billing your card. Use posted purchases to distinguish subscriptions from card payments.",
+    "bank": "Chase",
+    "steps": [
+      "On chase.com, open the card or checking account you want to review. In Account activity, use the download arrow beside the transaction list. Chase Connect has a separate commercial account activity screen.",
+      "Pick the spreadsheet CSV file type. Choose your activity dates and download completed months. If you need several exports, keep their date ranges separate and combine their transaction rows under one header in a local copy.",
+      "Open the CSV here. Select the date and merchant description, then find a purchase you recognize and match its amount and direction. In a checking export, map the transaction amount and leave the running balance out.",
+      "Compare the original descriptions and posting dates for a recurring merchant. A payment from your checking account to the card pays off earlier purchases and belongs outside the subscription list."
+    ],
+    "example": {
+      "title": "A payment and a purchase can share a date",
+      "body": "A $200 payment to your Chase card and a $12.50 subscription can settle on the same day. Only the merchant purchase belongs in the subscription calculation. If it continues monthly, that charge accounts for $150 a year."
+    },
+    "faq": [
+      {
+        "q": "Which Chase date should I map?",
+        "a": "If your file has both transaction and posting dates, use one consistently for every row. Posting dates show when charges settled. Travel, weekends and holidays can shift them by a few days."
+      },
+      {
+        "q": "Why did I see two copies of the same Chase purchase?",
+        "a": "Look for an overlapping date at the boundary between two downloads. Compare both entries with the single-account activity screen before treating them as separate charges."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Chase Connect guide to account activity (commercial accounts)",
+        "url": "https://www.chase.com/content/dam/chase-ux/documents/commercial-banking/chase-connect/cc_quickguide_account_activity.pdf"
+      },
+      {
+        "title": "Finaloop’s illustrated Chase CSV download steps",
+        "url": "https://help.finaloop.com/en/articles/9306264-chase-uploading-transactions-and-statements-to-finaloop"
+      }
+    ],
+    "related": [
+      "/bank-of-america-csv-duplicate-charge-checker/",
+      "/find-silent-subscription-price-increases/"
+    ]
+  },
+  {
+    "path": "/amex-csv-recurring-charges-checker/",
+    "title": "Amex CSV recurring-charge checker",
+    "heading": "Check an American Express card for recurring charges",
+    "description": "Review American Express activity by billing period, verify the charge sign, and trace a higher monthly amount back to the original merchant entry.",
+    "bank": "American Express",
+    "steps": [
+      "Sign in to your US American Express online account and open the activity for the card you intend to examine. Choose a completed billing period or filter the transaction history to the dates you need.",
+      "Use the activity download option and choose CSV. Amex also offers PDF statements. A CSV has separate fields for dates, descriptions and amounts.",
+      "Read one familiar purchase and one payment or credit in the file. If purchases appear as positive amounts, confirm that setting in the mapper before starting the audit.",
+      "If your account includes additional cards, use the card-member field in a local spreadsheet to isolate the card you want to check. Retain the merchant description so you can trace an increase back to its row."
+    ],
+    "example": {
+      "title": "Check a credit before counting the new price",
+      "body": "A membership usually bills $29.00, then posts $39.00 alongside a separate $10.00 credit. Compare the next clean cycle with the receipt before treating the new charge as a lasting $120 annual increase."
+    },
+    "faq": [
+      {
+        "q": "How far back can I view my US Amex transaction history?",
+        "a": "American Express says two years of electronic transaction history are available for sorting, filtering and downloading. Its statement-oriented export also offers recent activity and six past billing statements. Use the history view if you need a longer range."
+      },
+      {
+        "q": "What if two card members pay the same vendor?",
+        "a": "Check the card-member detail and the vendor invoices. Two charges can belong to two independent plans even when both display the same merchant and amount."
+      }
+    ],
+    "sources": [
+      {
+        "title": "American Express transaction history and file formats",
+        "url": "https://www.americanexpress.com/us/customer-service/faq.transaction-billing-statements-history.html"
+      },
+      {
+        "title": "American Express guide to downloading transaction data",
+        "url": "https://www.americanexpress.com/us/customer-service/faq.download-export-transactions-software.html"
+      }
+    ],
+    "related": [
+      "/find-silent-subscription-price-increases/",
+      "/small-business-saas-spend-creep-audit/"
+    ]
+  },
+  {
+    "path": "/capital-one-csv-subscription-audit/",
+    "title": "Capital One CSV subscription audit",
+    "heading": "Audit recurring debits on a Capital One card",
+    "description": "Export Capital One card activity, reconcile debit and credit columns, and inspect repeated merchant charges across statement periods.",
+    "bank": "Capital One",
+    "steps": [
+      "Open your card account on Capital One’s website. From the account activity view, look for Download Transactions near the statement-ending activity.",
+      "Select CSV as the file type. Set a custom date range if the account offers one, then select Export. Use completed periods for a comparison across several monthly bills.",
+      "Check the headers in the saved file. If Debit and Credit are separate, map them separately and verify a familiar purchase appears as an expense. If your file has one signed amount, confirm how a purchase is represented.",
+      "Use the posted transaction record for a charge under review. If the merchant changed its description, compare the dates, original text and receipt before assuming the two names describe the same plan."
+    ],
+    "example": {
+      "title": "A refund on an employee card",
+      "body": "A $49.00 software debit and a $49.00 credit are two different events. Counting the credit as another expense would create a false duplicate and could send you looking for a second software license."
+    },
+    "faq": [
+      {
+        "q": "Can I use one file for several Capital One cardholders?",
+        "a": "For the clearest results, filter a local copy to one card first if your export includes multiple users. Compare across users afterward using receipts so shared vendor names do not blur distinct plans."
+      },
+      {
+        "q": "Should an authorization hold count as a repeat charge?",
+        "a": "Wait for the transaction to post. Capital One explains that a pending amount can change before it settles. An authorization and its final charge can describe the same purchase."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Finaloop’s illustrated Capital One card export",
+        "url": "https://help.finaloop.com/en/articles/9306212-capital-one-uploading-your-transactions-bank-statements-csv-or-pdf-to-finaloop"
+      },
+      {
+        "title": "Capital One guide to pending card transactions",
+        "url": "https://www.capitalone.com/help-center/credit-cards/card-pending-transactions/"
+      }
+    ],
+    "related": [
+      "/bank-of-america-csv-duplicate-charge-checker/",
+      "/small-business-saas-spend-creep-audit/"
+    ]
+  },
+  {
+    "path": "/bank-of-america-csv-duplicate-charge-checker/",
+    "title": "Bank of America CSV duplicate-charge checker",
+    "heading": "Review possible duplicates on a Bank of America statement",
+    "description": "Compare nearby posted charges from a Bank of America activity export and distinguish a repeated debit from a pending authorization or overlapping file.",
+    "bank": "Bank of America",
+    "steps": [
+      "Sign in to Bank of America Online Banking on the web and open the account. On its Activity tab, choose Download.",
+      "Set the transaction period. In the activity downloader, the Microsoft Excel Format option can produce a .csv file. Select Download transactions and check the saved file extension.",
+      "Inspect the first row. In a working copy, remove any opening summary lines above the transaction headers. Map the posted date, description and transaction amount. Exclude any balance column.",
+      "For a flagged pair, compare both posted amounts and dates in Online Banking. Keep the two merchant receipts if they correspond to different orders."
+    ],
+    "example": {
+      "title": "Two meal-kit debits a day apart",
+      "body": "Two posted $54.99 rows for the same meal-kit merchant deserve a look. Check the order numbers first. Two deliveries explain both debits, while a single order gives you a specific pair to ask the merchant about."
+    },
+    "faq": [
+      {
+        "q": "Does a duplicate flag prove I was billed twice?",
+        "a": "It identifies nearby charges with matching merchant and amount. Verify that both settled and compare them with your receipts. Pending entries and repeated purchases can look similar."
+      },
+      {
+        "q": "Why would the same row show up twice in my local file?",
+        "a": "A date included in two downloaded ranges can create identical rows when you join the files. Check the source account activity for that date and use one copy of each posted transaction."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Finaloop’s illustrated Bank of America activity export",
+        "url": "https://help.finaloop.com/en/articles/9306344-bank-of-america-uploading-transactions-and-statements-to-finaloop"
+      },
+      {
+        "title": "Bank of America’s credit card dispute FAQs",
+        "url": "https://www.bankofamerica.com/credit-cards/credit-card-disputes-faq/"
+      }
+    ],
+    "related": [
+      "/chase-csv-subscription-finder/",
+      "/paypal-csv-recurring-payments-audit/"
+    ]
+  },
+  {
+    "path": "/apple-card-csv-subscription-tracker/",
+    "title": "Apple Card CSV subscription tracker",
+    "heading": "Trace subscriptions from an Apple Card CSV",
+    "description": "Export Apple Card activity from Wallet or card.apple.com. Compare original merchant descriptions and keep installment or grouped billing separate in your review.",
+    "bank": "Apple Card",
+    "steps": [
+      "On iPhone, open Wallet, choose Apple Card, then open Card Balance. In Statements, select Export Transactions for a date range, or select a specific monthly statement and use its export option.",
+      "Set the dates, choose CSV and finish the export. Save it to Files. On a computer, card.apple.com also offers a date-range export under Statements → Export Transactions.",
+      "Choose that CSV in the checker. Confirm the amount using a known purchase and use the merchant or description field that best identifies the seller.",
+      "For an entry billed by Apple, compare the charge with your purchase history before assigning it to an individual service. One merchant label can cover several purchases."
+    ],
+    "example": {
+      "title": "An identical Apple billing label can cover different services",
+      "body": "If a $9.99 entry is followed by a $14.99 entry with the same billing description, check both receipts. A second item bundled into the later charge can look like a price increase for the first."
+    },
+    "faq": [
+      {
+        "q": "Can I export several Apple Card months at once?",
+        "a": "Yes. Apple documents a date-range export from Card Balance in Wallet and from Statements on card.apple.com. Choose dates covering enough renewals to see a pattern."
+      },
+      {
+        "q": "How can I separate installments from subscriptions?",
+        "a": "Compare the payment description and original purchase with your installment schedule. Fixed installments can recur every month even though they end after an agreed number of payments."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Apple Support guide to Apple Card transaction exports",
+        "url": "https://support.apple.com/en-us/102284"
+      },
+      {
+        "title": "Apple Support on grouped charges and purchase history",
+        "url": "https://support.apple.com/en-us/118212"
+      }
+    ],
+    "related": [
+      "/find-silent-subscription-price-increases/",
+      "/rocket-money-alternative-no-bank-login/"
+    ]
+  },
+  {
+    "path": "/paypal-csv-recurring-payments-audit/",
+    "title": "PayPal CSV recurring payments audit",
+    "heading": "Trace recurring PayPal payments to the merchant",
+    "description": "Download PayPal activity, isolate merchant purchases from funding movements, and inspect repeating payments without counting card funding twice.",
+    "bank": "PayPal",
+    "steps": [
+      "On PayPal’s website, open History, select its download icon and choose Custom. Request a transaction activity report covering the period you want to review.",
+      "Choose CSV and generate the report. Download it when available. PayPal allows up to 12 months per activity request.",
+      "In a local copy, isolate completed outgoing merchant purchases for a single currency. Exclude transfers between your accounts, funding movements, refunds and reversals from the purchase list. Keep any transaction references separately for reconciliation.",
+      "Use the payee name as merchant and the signed purchase amount. If your report includes Gross, Fee and Net, follow one familiar purchase across the three fields and choose the field that represents the price paid to that merchant."
+    ],
+    "example": {
+      "title": "One payment can leave two records",
+      "body": "A $24.00 cloud renewal can appear in PayPal with the vendor name and on the funding card as a PayPal charge. Count the purchase once. Match its date and amount to the card statement to confirm how it was funded."
+    },
+    "faq": [
+      {
+        "q": "Can I combine payments in dollars and euros?",
+        "a": "Run each currency separately. Adding equal-looking amounts across currencies would distort the annual estimate and could turn an exchange-rate change into an apparent subscription hike."
+      },
+      {
+        "q": "What if the recurring payee appears as PayPal on my card?",
+        "a": "Look up the payment in PayPal activity and use the underlying recipient to identify the agreement. Keep the card entry as a reconciliation reference when the PayPal purchase is already included."
+      }
+    ],
+    "sources": [
+      {
+        "title": "PayPal US guide to statements and activity reports",
+        "url": "https://www.paypal.com/us/cshelp/article/how-do-i-view-and-download-statements-and-reports-help145"
+      }
+    ],
+    "related": [
+      "/bank-of-america-csv-duplicate-charge-checker/",
+      "/small-business-saas-spend-creep-audit/"
+    ]
+  },
+  {
+    "path": "/find-silent-subscription-price-increases/",
+    "title": "Find silent subscription price increases in a CSV",
+    "heading": "Find a subscription price increase between billing cycles",
+    "description": "Compare repeat charges at the same cadence, calculate the annual effect of a price increase, and distinguish a new rate from a one-off adjustment.",
+    "bank": "",
+    "steps": [
+      "Export several complete billing periods for one card. For example, in Apple Wallet open Apple Card → Card Balance, choose a transaction export under Statements, then select the range and CSV.",
+      "Find an ordinary renewal at the older price and a later renewal at the higher price. Compare the original merchant text on both rows. A consistent currency and billing interval make the comparison meaningful.",
+      "Match both rows to invoices with the same plan, seat count and billing terms. A partial first month, seat addition or tax change can explain the difference.",
+      "Use the change per renewal and renewals per year to estimate the extra annual cost. Check the next invoice or renewal notice before treating an increase as permanent."
+    ],
+    "example": {
+      "title": "A $2.50 monthly increase",
+      "body": "A plan moves from $15.49 to $17.99 per month. The annual difference is $30.00 and the increase is 16.14% of the old price, rounded to two decimal places. The new annual run rate is $215.88 if the price holds."
+    },
+    "faq": [
+      {
+        "q": "Why compare the increase with the old price?",
+        "a": "The percentage answers how much more the new charge costs relative to the former charge. Divide the difference by the old amount. A change from $20 to $25 is a 25% increase."
+      },
+      {
+        "q": "What if a vendor bills quarterly?",
+        "a": "A sustained $6 increase on a quarterly bill adds $24 over four renewals. Check the actual interval before applying the annual factor."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Apple Support guide to Apple Card transaction exports",
+        "url": "https://support.apple.com/en-us/102284"
+      }
+    ],
+    "related": [
+      "/amex-csv-recurring-charges-checker/",
+      "/apple-card-csv-subscription-tracker/"
+    ]
+  },
+  {
+    "path": "/rocket-money-alternative-no-bank-login/",
+    "title": "Rocket Money alternative with no bank login",
+    "heading": "Review recurring bills without linking a bank",
+    "description": "Compare Rocket Money’s connected-account workflow with a one-time, private CSV review. Run a local subscription audit using a bank export you control.",
+    "bank": "",
+    "steps": [
+      "Use your bank’s own export. At Wells Fargo Online, open the account, go to Accounts → Download Account Activity, set the dates and select the comma-delimited spreadsheet format.",
+      "Download the file and open it in this worksheet. Review the mapped date, description and amount. Use a familiar purchase to check the sign convention.",
+      "Review the recurring list and save the checklist if you want a copy. For a future review, export a fresh statement and run the check again."
+    ],
+    "example": {
+      "title": "A one-time check before a move",
+      "body": "A household closing a checking account wants to see which memberships will try to renew on that account. A local CSV review provides a checklist for changing billing details directly with each provider."
+    },
+    "faq": [
+      {
+        "q": "How does this workflow compare with Rocket Money?",
+        "a": "Rocket Money documents automatic recurring detection from connected financial accounts and offers manual bill entries. SubCreep Check analyzes the CSV you choose for the current session. A new export starts the next review."
+      },
+      {
+        "q": "Can this worksheet stop a subscription or update my card?",
+        "a": "You control those changes with the provider. The checklist records which merchant and amount to review. Clearing the session also clears the local results."
+      }
+    ],
+    "sources": [
+      {
+        "title": "How Rocket Money finds recurring bills and supports manual entries",
+        "url": "https://help.rocketmoney.com/en/articles/2185531-managing-your-bills-and-subscriptions"
+      },
+      {
+        "title": "Wells Fargo instructions for comma-delimited account activity",
+        "url": "https://www.wellsfargo.com/help/online-banking/activity-faqs/"
+      }
+    ],
+    "related": [
+      "/chase-csv-subscription-finder/",
+      "/apple-card-csv-subscription-tracker/"
+    ]
+  },
+  {
+    "path": "/small-business-saas-spend-creep-audit/",
+    "title": "Small-business SaaS spend creep audit",
+    "heading": "Audit SaaS renewals across business cards",
+    "description": "Reconcile business card renewals by vendor, billing owner and invoice. Check seat changes, duplicate plans and annual terms before prioritizing cancellations.",
+    "bank": "",
+    "steps": [
+      "Export one account at a time. In American Express @ Work, program administrators can search for card-member accounts, open all accounts, select the relevant member and use the statements tab to download CSV.",
+      "Keep each card’s statement as its own audit. Preserve the original description and compare the billing dates across teams only after checking the individual accounts.",
+      "Attach the renewal amount to a plan, seat count and billing owner in your own checklist. For a price change, compare the same billing term and tax treatment on both invoices.",
+      "Sort the cancellation checklist by annualized cost. Ask the owner whether the software is still used and record the renewal date and cancellation terms. For an optional managed multi-card review, start with a redacted scope description on the pricing page."
+    ],
+    "example": {
+      "title": "Two subscriptions with one vendor name",
+      "body": "Design and Finance each show a $29 monthly charge from one software vendor. If they are two active seats, their combined annual run rate is $696. If one belongs to a departed employee, one unused seat represents $348 a year before contract terms."
+    },
+    "faq": [
+      {
+        "q": "Can a recurring charge show whether a seat is used?",
+        "a": "A statement records the payment. Check the vendor’s seat roster or usage logs and ask the billing owner before removing access."
+      },
+      {
+        "q": "How should I handle a contract that renews annually?",
+        "a": "Record the invoice date, renewal date and notice period. One annual debit can be material even if it is absent from most monthly statements. Confirm the renewal terms in the contract."
+      }
+    ],
+    "sources": [
+      {
+        "title": "American Express @ Work statement exports for program administrators",
+        "url": "https://www.americanexpress.com/en-us/business/resource-center/statements-payments/support-category-articles/download-format-statements/"
+      }
+    ],
+    "related": [
+      "/capital-one-csv-subscription-audit/",
+      "/find-silent-subscription-price-increases/"
+    ]
+  },
+  {
+    "path": "/wells-fargo-csv-subscription-finder/",
+    "bank": "Wells Fargo",
+    "title": "Wells Fargo CSV subscription finder",
+    "heading": "Read a Wells Fargo file without column names",
+    "description": "Audit recurring withdrawals in a Wells Fargo checking CSV, including the common five-column file that starts immediately with a transaction.",
+    "steps": [
+      "Sign in to Wells Fargo Online and open Download Account Activity. Choose one checking account and set the From and To dates for the activity you want.",
+      "Select Comma Delimited (ASCII, Spreadsheet) and download the file. In the five-field export, the first row is a real transaction. Keep it even if there is no header.",
+      "Confirm the leftmost date, second-column signed amount and rightmost description using a debit you recognize. The asterisk and check-number columns do not identify a merchant.",
+      "Open a recurring result and check its original descriptions. A posted utility bill can repeat monthly while changing with usage; compare the invoice before treating a higher bill as a rate increase."
+    ],
+    "example": {
+      "title": "The first row can be the missing month",
+      "body": "A five-column file starting with a $24 charge on October 1 can contain the first of three monthly debits. Deleting it as a supposed header leaves only November and December."
+    },
+    "faq": [
+      {
+        "q": "Which Wells Fargo download works here?",
+        "a": "Choose the comma-delimited spreadsheet from Download Account Activity. A printable statement PDF and a Quicken Web Connect file have different structures."
+      },
+      {
+        "q": "What if my first row contains headings?",
+        "a": "Leave it in place. Check the suggestions and use the selectors if your account supplies a different set of column names."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Wells Fargo account activity download instructions",
+        "url": "https://www.wellsfargo.com/help/online-banking/activity-faqs/"
+      },
+      {
+        "title": "Wells Fargo headerless CSV layout",
+        "url": "https://sheetful.io/guides/wells-fargo-csv-export"
+      }
+    ],
+    "related": [
+      "/find-forgotten-annual-renewals-csv/",
+      "/2026-year-end-subscription-audit/"
+    ]
+  },
+  {
+    "path": "/citibank-csv-renewal-check/",
+    "bank": "Citibank",
+    "title": "Citibank CSV renewal and refund checker",
+    "heading": "Separate a Citi renewal from its refund",
+    "description": "Read the Debit and Credit columns of a Citi card activity export and trace recurring charges, credits and pending authorizations to the source.",
+    "steps": [
+      "On Citi’s US site, select the card under Accounts. In Your Activity, open Filter By, set Transaction Type to All and choose a custom date range.",
+      "Run the search and select the download icon above Transactions. In Text Formats, pick CSV and export the results.",
+      "Check the Debit and Credit selectors separately. A purchase should occupy Debit; a refund in Credit remains incoming even if Citi prints a minus sign there.",
+      "Review the card activity alongside each flagged purchase. The checklist is a gross charge review; a later statement credit can already have made you whole."
+    ],
+    "example": {
+      "title": "A negative credit is still a refund",
+      "body": "A $39.95 debit and a later −$39.95 in the Credit column represent a charge and a refund. The refund stays outside purchase totals. Check the two source entries before pursuing the merchant."
+    },
+    "faq": [
+      {
+        "q": "Should I combine Citi Debit and Credit in Excel first?",
+        "a": "Keep both columns intact. The split-column mapping preserves which side Citi used and rejects rows with conflicting amounts."
+      },
+      {
+        "q": "Does a pending authorization establish a duplicate?",
+        "a": "Wait for posting. Pending entries are excluded and an authorization may disappear before any funds settle."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Illustrated Citibank transaction export",
+        "url": "https://help.finaloop.com/en/articles/9268537-citibank-uploading-transactions-and-statements-to-finaloop"
+      }
+    ],
+    "related": [
+      "/bank-of-america-csv-duplicate-charge-checker/",
+      "/find-silent-subscription-price-increases/"
+    ]
+  },
+  {
+    "path": "/discover-card-csv-recurring-charges/",
+    "bank": "Discover",
+    "title": "Discover card CSV recurring-charge checker",
+    "heading": "Audit Discover charges with their original signs",
+    "description": "Find renewals in Discover card activity without counting card payments or cashback credits as subscriptions. Compare transaction and posting dates.",
+    "steps": [
+      "Sign in to Discover’s card website. Under Activity, choose Search Transactions, enter the beginning and ending dates and run the search.",
+      "Use Download above the results. Choose CSV in Download Options and save a local copy.",
+      "Identify a purchase under Trans. Date and match its Amount to your activity. In the documented card layout, charges are positive and payments or credits are negative.",
+      "Use the same date field throughout your review. A purchase made December 31 can post in January; pick the field that answers your question before comparing years."
+    ],
+    "example": {
+      "title": "The sign of a card payment",
+      "body": "Three $16 purchases one month apart suggest $192 at the current annual rate. A −$100 card payment in the same file settles your balance; it adds nothing to that $192."
+    },
+    "faq": [
+      {
+        "q": "Why does Discover show two dates for a purchase?",
+        "a": "Trans. Date refers to when the purchase occurred. Post Date records when Discover posted it to the account. The latter can fall in a different month."
+      },
+      {
+        "q": "Does a cashback credit lower the checklist price?",
+        "a": "Credits are separated from outgoing purchases. Reconcile a specific refund against the merchant’s charge using your original card activity."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Illustrated Discover activity export",
+        "url": "https://help.finaloop.com/en/articles/9268607-discover-uploading-transactions-and-statements-to-finaloop"
+      },
+      {
+        "title": "Discover card amount signs and columns",
+        "url": "https://ledgermatchapp.com/guides/discover-csv-reconciliation/"
+      }
+    ],
+    "related": [
+      "/amex-csv-recurring-charges-checker/",
+      "/2026-year-end-subscription-audit/"
+    ]
+  },
+  {
+    "path": "/us-bank-csv-subscription-audit/",
+    "bank": "U.S. Bank",
+    "title": "U.S. Bank transaction CSV subscription audit",
+    "heading": "Check the payee on U.S. Bank transactions",
+    "description": "Map Name, Memo and Amount from U.S. Bank checking history to identify repeating payees without grouping every debit under a generic transaction label.",
+    "steps": [
+      "Open the account in U.S. Bank online banking and find its Transactions tile. The first source below links to the bank’s download instructions.",
+      "Use the download icon at the top right of the tile. Pick your date range and Spreadsheet (.CSV), then download the file.",
+      "For a checking export with Transaction, Name and Memo, choose Name as the merchant. Transaction describes the kind of entry; the signed Amount captures money moving in or out.",
+      "Compare a recognizable purchase with its memo before confirming. Use one consistent payee column so a processor reference does not split one vendor into several names."
+    ],
+    "example": {
+      "title": "One transaction label can cover multiple merchants",
+      "body": "Two entries can both say DEBIT in the Transaction column while Name lists a gym and an insurer. Selecting Name keeps their payment schedules separate."
+    },
+    "faq": [
+      {
+        "q": "Can I download U.S. Bank history from its mobile app?",
+        "a": "U.S. Bank directs customers to online banking for transaction downloads. Use a browser and open the account’s Transactions tile."
+      },
+      {
+        "q": "What if an older transaction is missing from the selected range?",
+        "a": "The bank documents up to three years of downloadable history. Review archived statements to confirm older activity before drawing conclusions."
+      }
+    ],
+    "sources": [
+      {
+        "title": "U.S. Bank transaction download instructions",
+        "url": "https://www.usbank.com/customer-service/knowledge-base/KB0069323.html"
+      },
+      {
+        "title": "U.S. Bank checking CSV example",
+        "url": "https://marcocostapadilla.github.io/qbo-csv-fixer/us-bank-csv-to-quickbooks-online.html"
+      }
+    ],
+    "related": [
+      "/credit-card-statement-analyzer-no-plaid/",
+      "/find-silent-subscription-price-increases/"
+    ]
+  },
+  {
+    "path": "/pnc-virtual-wallet-csv-subscription-check/",
+    "bank": "PNC",
+    "title": "PNC Virtual Wallet CSV subscription check",
+    "heading": "Audit recurring withdrawals from PNC Spend",
+    "description": "Check PNC Spend activity using the separate Withdrawals and Deposits fields. Keep Reserve and Growth transfers from inflating a household spending review.",
+    "steps": [
+      "In PNC Online Banking, open Accounts, select the individual Spend or checking account and open Activity. Export each account separately, including each Virtual Wallet account.",
+      "Use Download, choose the comma-delimited format and select the available activity period. Save Reserve and Growth downloads separately if you also review them.",
+      "When the export has Withdrawals and Deposits, select split-column mode and match each heading. Confirm a purchase and a deposit from your account history.",
+      "Review transfers between your own Virtual Wallet accounts separately. A regular transfer into savings can look like a recurring merchant payment if you leave it in the file."
+    ],
+    "example": {
+      "title": "A savings transfer can look like a subscription",
+      "body": "If $75 moves from Spend to Reserve every month, both accounts record the movement. Excluding that transfer from your spending copy keeps a $900 yearly savings habit out of your cancel list."
+    },
+    "faq": [
+      {
+        "q": "Which Virtual Wallet account should I start with?",
+        "a": "Start with the account used for merchant payments, often Spend. Review the other accounts only when their activity includes separate charges."
+      },
+      {
+        "q": "Can I use a PNC export with a single Amount column?",
+        "a": "Yes. Confirm the column manually and select the purchase sign that agrees with a known transaction. A running balance is unsuitable for this calculation."
+      }
+    ],
+    "sources": [
+      {
+        "title": "PNC checking export and Virtual Wallet layouts",
+        "url": "https://ledgermatchapp.com/guides/pnc-csv-reconciliation/"
+      }
+    ],
+    "related": [
+      "/year-end-small-business-expense-csv-audit/",
+      "/2026-year-end-subscription-audit/"
+    ]
+  },
+  {
+    "path": "/navy-federal-csv-debit-credit-checker/",
+    "bank": "Navy Federal",
+    "title": "Navy Federal CSV debit and credit checker",
+    "heading": "Read Navy Federal’s credit/debit indicator",
+    "description": "Audit monthly charges from a Navy Federal export where the amount can be positive for both purchases and deposits. Use the indicator to determine direction.",
+    "steps": [
+      "Sign in to Navy Federal digital banking on a computer and select the account. Find Download beside Transaction History.",
+      "Select your dates and the CSV format, then save the file. Repeat for a second account in a separate download if needed.",
+      "For the layout with Amount and Credit Debit Indicator, choose the indicator as the transaction type. Verify one Debit and one Credit against the account activity.",
+      "Use the merchant description and one date field throughout. Card Ending and Check Serial Number can help identify a source entry during your own review."
+    ],
+    "example": {
+      "title": "Two positive values with different meanings",
+      "body": "A debit marked $9.50 and a credit marked $9.50 go in opposite directions. Only the debit can contribute to a recurring purchase, even though neither source amount has a minus sign."
+    },
+    "faq": [
+      {
+        "q": "Can I use Type Group for the purchase sign?",
+        "a": "Use Credit Debit Indicator when present. Type Group and the descriptive type classify payments and need not identify the direction reliably."
+      },
+      {
+        "q": "Why are Posting Date and Transaction Date both present?",
+        "a": "The transaction date and account posting date describe different events. Compare a known entry to pick the one you want across the report."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Navy Federal digital banking CSV layout and export",
+        "url": "https://marcocostapadilla.github.io/qbo-csv-fixer/navy-federal-csv-to-quickbooks-online.html"
+      }
+    ],
+    "related": [
+      "/wells-fargo-csv-subscription-finder/",
+      "/credit-card-statement-analyzer-no-plaid/"
+    ]
+  },
+  {
+    "path": "/usaa-csv-cleared-recurring-payments/",
+    "bank": "USAA",
+    "title": "USAA cleared recurring-payment checker",
+    "heading": "Trace a USAA purchase from pending to cleared",
+    "description": "Compare cleared USAA charges using the readable description while retaining Original Description for a source-row check.",
+    "steps": [
+      "On the USAA website, open Accounts and select the checking or savings account that paid the vendor.",
+      "Open the transaction history, use Download Transactions and choose the CSV format. Select the available date range for that account.",
+      "Check Description as the merchant and Amount as the signed value. If your file has Status, compare a cleared purchase with its original description and a pending entry.",
+      "Inspect the source rows for a suspected double charge. A pending place-holder that later clears is often one purchase moving through settlement."
+    ],
+    "example": {
+      "title": "An authorization can change before posting",
+      "body": "A merchant may authorize $25 and settle $24. Do not treat that $1 difference as a subscription price change. Compare settled charges for the same service over several months."
+    },
+    "faq": [
+      {
+        "q": "Which USAA description does the analyzer display?",
+        "a": "The merchant grouping uses the confirmed description. When Original Description is available, the source-row view retains that network text for comparison."
+      },
+      {
+        "q": "Why might a scheduled payment be absent?",
+        "a": "A scheduled or pending entry has yet to settle. The checker excludes those statuses; a later export can include the posted charge."
+      }
+    ],
+    "sources": [
+      {
+        "title": "USAA download steps and clearing status",
+        "url": "https://ledgermatchapp.com/guides/usaa-csv-reconciliation/"
+      }
+    ],
+    "related": [
+      "/citibank-csv-renewal-check/",
+      "/find-silent-subscription-price-increases/"
+    ]
+  },
+  {
+    "path": "/sofi-banking-csv-subscription-finder/",
+    "bank": "SoFi",
+    "title": "SoFi Checking and Savings CSV subscription finder",
+    "heading": "Review SoFi merchant spending separately from Vault moves",
+    "description": "Export SoFi activity, distinguish payments from transfers and calculate the current annual cost of subscriptions from the selected account.",
+    "steps": [
+      "On the SoFi website, open Banking and choose Export in the Activity section. Select Checking or Savings and the period you need.",
+      "Use Export to CSV. SoFi also documents an app route through Banking, the gear icon, Statements and Documents, then Export Transactions.",
+      "Confirm Description, the signed Amount and Date. The Current balance column is your balance after each entry. A known purchase tells you which sign represents spending.",
+      "Review the transaction type for transfers to a Vault or another SoFi account. Keep merchant purchases separate when estimating membership costs."
+    ],
+    "example": {
+      "title": "Balance and charge answer different questions",
+      "body": "After a $12 subscription, Current balance might be $988. At the current price the subscription costs $144 annually. Multiplying the balance would produce a meaningless figure."
+    },
+    "faq": [
+      {
+        "q": "How much SoFi history can I export at once?",
+        "a": "SoFi documents a maximum two-year date range per export, subject to account history. That can cover two annual renewals when you have both dates."
+      },
+      {
+        "q": "Should I merge Checking and Savings before uploading?",
+        "a": "Review each account separately. This preserves the context of Vault and account transfers and prevents counting the same movement twice."
+      }
+    ],
+    "sources": [
+      {
+        "title": "SoFi Checking and Savings transaction exports",
+        "url": "https://support.sofi.com/hc/en-us/articles/can-i-export-my-checking-and-savings-transactions"
+      },
+      {
+        "title": "SoFi checking and savings CSV fields",
+        "url": "https://csvtoqboconverter.com/banks/"
+      }
+    ],
+    "related": [
+      "/find-forgotten-annual-renewals-csv/",
+      "/pnc-virtual-wallet-csv-subscription-check/"
+    ]
+  },
+  {
+    "path": "/ally-bank-csv-recurring-withdrawals/",
+    "bank": "Ally Bank",
+    "title": "Ally Bank CSV recurring withdrawal finder",
+    "heading": "Find monthly payments in an Ally activity export",
+    "description": "Use the Date, Time, Type and Amount fields in Ally transaction history to separate recurring subscriptions from interest and savings transfers.",
+    "steps": [
+      "Sign in to Ally and select the bank account used for payments. Scroll to its transaction history and select the download icon.",
+      "Choose CSV and the available activity dates. Keep the checking account separate from other Ally accounts during the review.",
+      "Map Date, Description and Amount. The separate Time field records the time of day.",
+      "Compare type and description for internal transfers or interest. Confirm any cancellation candidate against the original merchant agreement."
+    ],
+    "example": {
+      "title": "A date can matter more than a time",
+      "body": "A gym collecting $49 late on February 28 and early on March 31 may still have a monthly schedule. Use the bank’s calendar dates to examine the series."
+    },
+    "faq": [
+      {
+        "q": "Does the Time column affect cadence?",
+        "a": "Monthly, quarterly and annual comparisons use calendar dates. The time field can help you locate an entry in the source account."
+      },
+      {
+        "q": "Will monthly savings interest look like a subscription?",
+        "a": "A deposit or interest entry adds money. The Ally preset excludes these types and uses the confirmed spending direction for the remaining entries."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Ally account information and activity downloads",
+        "url": "https://www.ally.com/help/bank/account-information/"
+      },
+      {
+        "title": "Ally CSV time, type and amount columns",
+        "url": "https://ledgermatchapp.com/guides/ally-csv-reconciliation/"
+      }
+    ],
+    "related": [
+      "/sofi-banking-csv-subscription-finder/",
+      "/find-forgotten-annual-renewals-csv/"
+    ]
+  },
+  {
+    "path": "/fidelity-schwab-cash-management-csv-audit/",
+    "bank": "",
+    "title": "Fidelity and Schwab cash-management CSV debit audit",
+    "heading": "Separate card purchases from investment activity",
+    "description": "Inspect merchant debit-card purchases in Fidelity or Schwab cash-management history without treating trades, dividend reinvestments or transfers as subscriptions.",
+    "steps": [
+      "At Fidelity, open the account’s Activity & Orders history, set the period, apply it and download the CSV. At Schwab, open Accounts, select History for the intended account, set the period and use Export in CSV format.",
+      "Use transaction history for one cash-management account. A Positions report contains holdings, and an orders file can include trades that never executed.",
+      "Confirm the source-specific mapping. Fidelity can label the event Run Date; Schwab uses Date. A merchant debit entry needs a usable merchant description, a cash Amount and a purchase or debit-card Action.",
+      "Check which rows were skipped. Trade actions, sales, dividends and generic cash movements are outside this audit. An issuer row that does not identify the merchant needs a look at the original detail."
+    ],
+    "example": {
+      "title": "Investment activity is not a monthly bill",
+      "body": "A $150 recurring fund purchase can resemble a subscription by amount and schedule. A $15 merchant card debit is the relevant candidate. The preset restricts eligible action types before calculating recurrence."
+    },
+    "faq": [
+      {
+        "q": "Can I use a Schwab positions CSV?",
+        "a": "Use Accounts → History → Export. A positions file lists holdings and cost basis, which cannot establish when a merchant charged your debit card."
+      },
+      {
+        "q": "Why were most of my brokerage rows skipped?",
+        "a": "This guide covers identifiable debit-card purchases. Other activity can represent securities, money movement or interest. Use the broker’s transaction detail for any ambiguous entry."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Fidelity transaction history export workflow",
+        "url": "https://www.tradereferee.com/brokers/fidelity"
+      },
+      {
+        "title": "Fidelity debit-card transaction and settlement FAQs",
+        "url": "https://www.fidelity.com/spend-save/faqs-atm-debit-card"
+      },
+      {
+        "title": "Schwab History export and action fields",
+        "url": "https://investi.live/docs/getting-started/import-history"
+      }
+    ],
+    "related": [
+      "/credit-card-statement-analyzer-no-plaid/",
+      "/year-end-small-business-expense-csv-audit/"
+    ]
+  },
+  {
+    "path": "/venmo-statement-csv-recurring-payments/",
+    "bank": "Venmo",
+    "title": "Venmo statement CSV recurring-payment audit",
+    "heading": "Review recurring Venmo payments by recipient",
+    "description": "Download a monthly Venmo statement, identify outgoing payments by recipient and keep a bank funding entry separate from the underlying payment.",
+    "steps": [
+      "In a browser, sign in to Venmo and choose Statements from the sidebar. Select the year and month, then download the CSV. In the app, open Settings, then Statements.",
+      "For multiple months, use a local copy with one transaction header and nonoverlapping rows. Exclude monthly titles and balance summaries when combining files.",
+      "In the statement export, check Datetime, To and Amount (total). Match the signed outgoing amount and recipient to a payment you recognize. A positive amount can be money received.",
+      "Distinguish a repeated person-to-person payment from an actual service contract. A transfer to your bank and a card-funded Venmo payment are different entries in the money trail."
+    ],
+    "example": {
+      "title": "A shared bill can repeat without a subscription",
+      "body": "Six monthly $40 payments to a housemate may represent your portion of internet service. The pattern is real, but canceling a Venmo transfer would not cancel the underlying service."
+    },
+    "faq": [
+      {
+        "q": "What should I map as the merchant for outgoing Venmo payments?",
+        "a": "Start with To. The Note can contain your personal message and may change from month to month."
+      },
+      {
+        "q": "Will including a linked card export count the same payment twice?",
+        "a": "It can if you combine the files. Audit Venmo separately, then match dates and amounts against the linked funding account."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Venmo account statements and CSV downloads",
+        "url": "https://help.venmo.com/cs/articles/transaction-history-vhel281"
+      },
+      {
+        "title": "Venmo statement structure and signed payments",
+        "url": "https://marcocostapadilla.github.io/qbo-csv-fixer/venmo-csv-to-quickbooks-online.html"
+      }
+    ],
+    "related": [
+      "/paypal-csv-recurring-payments-audit/",
+      "/cash-app-csv-payment-audit/"
+    ]
+  },
+  {
+    "path": "/cash-app-csv-payment-audit/",
+    "bank": "Cash App",
+    "title": "Cash App CSV recurring-payment audit",
+    "heading": "Read Cash App payments after fees and refunds",
+    "description": "Use Cash App’s signed Net Amount and local transaction date to inspect repeated payments without mixing cash-outs or investments with merchant spending.",
+    "steps": [
+      "Sign in at cash.app in a desktop browser and open Activity. In the documented web layout, choose Statements and then Export CSV.",
+      "Save the transaction history on this device. The downloadable account statement and the CSV activity export serve different purposes; look for the file with transaction rows.",
+      "Confirm Date, Name of sender/receiver and Net Amount. Check a known completed payment. A dated timestamp stays on the calendar date written in the file.",
+      "Review the payment type. A cash-out, balance top-up or investment transaction is a movement of funds rather than evidence of a recurring merchant bill."
+    ],
+    "example": {
+      "title": "A fee changes what left the account",
+      "body": "If a payment has a $20 outgoing amount and a $1 debit fee, the net outflow is $21. The report follows the signed net entry when you select that column."
+    },
+    "faq": [
+      {
+        "q": "Why do Cash App dates include a time zone?",
+        "a": "Exports can include the time and a zone abbreviation. The analyzer keeps the date printed in the activity export, including a transaction close to midnight."
+      },
+      {
+        "q": "What does a recurring person-to-person payment prove?",
+        "a": "Only that the same recipient was paid on a schedule. Check the payment purpose before treating it as an optional subscription."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Cash App transaction receipts and statements",
+        "url": "https://cash.app/us/en/legal/tos"
+      },
+      {
+        "title": "Cash App activity export and net amounts",
+        "url": "https://marcocostapadilla.github.io/qbo-csv-fixer/cash-app-csv-to-quickbooks-online.html"
+      }
+    ],
+    "related": [
+      "/venmo-statement-csv-recurring-payments/",
+      "/2026-year-end-subscription-audit/"
+    ]
+  },
+  {
+    "path": "/2026-year-end-subscription-audit/",
+    "bank": "",
+    "title": "2026 year-end subscription audit from bank CSVs",
+    "heading": "Find what will renew after December",
+    "description": "Review twelve months of 2026 charges, compare late-year increases and distinguish money already spent from the cost of continuing at the latest rate.",
+    "steps": [
+      "Export January through December from a single account. For example, in SoFi Banking → Activity → Export, choose the account and date range and select Export to CSV. If December is still in progress, note the last posted date.",
+      "If you have several monthly files, combine nonoverlapping transaction rows locally under one header. Confirm the merchant, dates and purchase signs against your account before running the audit.",
+      "Open each recurring result and compare its first and most recent settled amounts. The annualized figure projects today’s price at the observed cadence; it is different from your actual 2026 total.",
+      "Export the cancellation checklist, write in the renewal dates from your invoices and decide which services to keep before the first January charge. Revisit the list after the final December transactions post."
+    ],
+    "example": {
+      "title": "What a September price change does to the year",
+      "body": "A plan charging $15 for eight months and $18 for four months cost $192 during that year. Continuing at $18 every month now implies $216 annually, an increase of $36 over its former annual rate."
+    },
+    "faq": [
+      {
+        "q": "Can I run the year-end audit before December 31?",
+        "a": "Yes. The report uses the last posted activity in the selected file. A later export can include bills that had not posted when you first checked."
+      },
+      {
+        "q": "What does a missing annual renewal mean?",
+        "a": "One calendar year may show a single charge. Use an earlier nonoverlapping period if available to look for a corresponding charge about a year before."
+      }
+    ],
+    "sources": [
+      {
+        "title": "SoFi Checking and Savings transaction exports",
+        "url": "https://support.sofi.com/hc/en-us/articles/can-i-export-my-checking-and-savings-transactions"
+      },
+      {
+        "title": "Wells Fargo account activity download instructions",
+        "url": "https://www.wellsfargo.com/help/online-banking/activity-faqs/"
+      }
+    ],
+    "related": [
+      "/find-forgotten-annual-renewals-csv/",
+      "/find-silent-subscription-price-increases/"
+    ]
+  },
+  {
+    "path": "/credit-card-statement-analyzer-no-plaid/",
+    "bank": "",
+    "title": "Credit card statement analyzer without Plaid",
+    "heading": "Check a card statement without linking an account",
+    "description": "Work from a bank-exported CSV, confirm a purchase by hand, disconnect Wi-Fi and run a card subscription check entirely on the device.",
+    "steps": [
+      "Get the file from your own issuer. On Discover’s website, open Activity → Search Transactions, search your dates, choose Download and select CSV. Other issuers have their own paths in the bank guides.",
+      "Open this analyzer and wait for the page to finish loading. Disconnect your device or set the browser Network panel to Offline while keeping the tab open.",
+      "Drop the CSV, inspect the proposed columns and compare one purchase with the card’s activity. Run the analysis, open a recurring result and inspect the original entries.",
+      "Download the checklist only if you want a local copy. Use Clear Statement Data Now when finished. A file you downloaded yourself remains in your Downloads folder until you remove it."
+    ],
+    "example": {
+      "title": "An offline test you can repeat",
+      "body": "With the page already loaded and the network offline, drop a synthetic CSV with March, April and May $10 charges to the same vendor. A monthly result implies $120 at that rate. Try the share card and clear the session before reconnecting."
+    },
+    "faq": [
+      {
+        "q": "Does the checker need my banking password or a Plaid token?",
+        "a": "It reads the CSV file you choose in this tab. Only the bank needs your credentials when you download the original file from its own site."
+      },
+      {
+        "q": "Will the downloaded social card identify the merchants?",
+        "a": "By default it contains aggregate findings. Including merchant names requires a separate choice. A locally exported cancellation checklist does contain merchant names."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Illustrated Discover activity export",
+        "url": "https://help.finaloop.com/en/articles/9268607-discover-uploading-transactions-and-statements-to-finaloop"
+      },
+      {
+        "title": "U.S. Bank transaction download instructions",
+        "url": "https://www.usbank.com/customer-service/knowledge-base/KB0069323.html"
+      }
+    ],
+    "related": [
+      "/amex-csv-recurring-charges-checker/",
+      "/rocket-money-alternative-no-bank-login/"
+    ]
+  },
+  {
+    "path": "/find-forgotten-annual-renewals-csv/",
+    "bank": "",
+    "title": "Find forgotten annual renewals in a bank CSV",
+    "heading": "Look for the charge that only appears once a year",
+    "description": "Compare two renewal seasons in your bank’s transaction history and distinguish a confirmed annual pattern from a single purchase with renewal wording.",
+    "steps": [
+      "Export enough history to include both anniversaries. U.S. Bank documents up to three years online: open the account’s Transactions tile, use its download icon, set the dates and choose Spreadsheet (.CSV).",
+      "Select one account and include several days on either side of last year’s suspected renewal date. Confirm a purchase against the source before analysis.",
+      "Look for the same normalized merchant around 350–380 days apart. Open the source rows to check whether it was the same product and whether the price changed.",
+      "If only one annual-looking charge appears, consult the vendor invoice or subscription screen. Save its next billing date from the vendor’s records before deciding whether to cancel."
+    ],
+    "example": {
+      "title": "A single $119 charge needs evidence",
+      "body": "Two $119 charges about a year apart can support an annual renewal. One labeled annual renewal can be a lead, but the label alone cannot establish a second payment or the next billing day."
+    },
+    "faq": [
+      {
+        "q": "Will a charge on a leap year still match?",
+        "a": "The annual window permits modest shifts around a year. Review source dates because the match is evidence of timing, not a guarantee that a contract renewed."
+      },
+      {
+        "q": "What if a card was replaced between renewals?",
+        "a": "The earlier charge may live in another account export. Compare the two original records manually and verify they represent the same vendor and service."
+      }
+    ],
+    "sources": [
+      {
+        "title": "U.S. Bank transaction download instructions",
+        "url": "https://www.usbank.com/customer-service/knowledge-base/KB0069323.html"
+      },
+      {
+        "title": "SoFi Checking and Savings transaction exports",
+        "url": "https://support.sofi.com/hc/en-us/articles/can-i-export-my-checking-and-savings-transactions"
+      }
+    ],
+    "related": [
+      "/2026-year-end-subscription-audit/",
+      "/sofi-banking-csv-subscription-finder/"
+    ]
+  },
+  {
+    "path": "/year-end-small-business-expense-csv-audit/",
+    "bank": "",
+    "title": "Year-end small-business expense CSV audit",
+    "heading": "Review SaaS renewals before closing the books",
+    "description": "Check recurring vendor expenses one business account at a time, reconcile price changes to seats or contracts and prepare a retained-vendor list for January.",
+    "steps": [
+      "Start with the account that pays software and vendor charges. On Citi’s website, open Accounts → Your Activity, choose a custom date range, run the search and use the transaction download icon to export CSV.",
+      "Review each card or operating account separately. Confirm the purchase and credit fields. Compare the latest settled vendor amount with an earlier equivalent billing period.",
+      "Use source rows and invoices to account for extra seats, tax, prorations and annual-plan changes. Investigate an unexplained increase after those terms have been reconciled.",
+      "Download one cancellation checklist per account. Add an owner, actual renewal date and seat count in your local workbook. Remove overlapping card payments before building a business-wide total."
+    ],
+    "example": {
+      "title": "A seat change can explain a higher invoice",
+      "body": "An invoice moving from $120 to $150 a month adds $360 to the current annual run rate. If the vendor confirms a fifth seat at $30, the price increase reflects headcount; review whether the seat is still assigned."
+    },
+    "faq": [
+      {
+        "q": "Is a recurring vendor charge automatically a waste of money?",
+        "a": "No. Flagging a repeat identifies a cost to review. A business owner can compare usage, contract terms and the service delivered."
+      },
+      {
+        "q": "Can one statement reveal a duplicate across employee cards?",
+        "a": "A single account cannot establish cross-card duplication. Run each card separately and compare vendor invoices or order references before combining findings."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Illustrated Citibank transaction export",
+        "url": "https://help.finaloop.com/en/articles/9268537-citibank-uploading-transactions-and-statements-to-finaloop"
+      },
+      {
+        "title": "Wells Fargo account activity download instructions",
+        "url": "https://www.wellsfargo.com/help/online-banking/activity-faqs/"
+      }
+    ],
+    "related": [
+      "/small-business-saas-spend-creep-audit/",
+      "/find-silent-subscription-price-increases/"
+    ]
+  }
+]
