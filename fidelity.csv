@@ -1,0 +1,6 @@
+Run Date,Account,Action,Symbol,Description,Type,Quantity,Price ($),Commission ($),Fees ($),Amount ($),Settlement Date
+11/07/2025,Synthetic cash account,DEBIT CARD PURCHASE (CASH),,Copper Finch Studio,Cash,,,,,-14.50,11/07/2025
+12/07/2025,Synthetic cash account,DEBIT CARD PURCHASE (CASH),,Copper Finch Studio,Cash,,,,,-14.50,12/07/2025
+01/07/2026,Synthetic cash account,DEBIT CARD PURCHASE (CASH),,Copper Finch Studio,Cash,,,,,-14.50,01/07/2026
+01/10/2026,Synthetic cash account,DEBIT CARD PURCHASE (CASH),,Copper Finch Studio,Cash,,,,,20.00,01/10/2026
+01/12/2026,Synthetic cash account,YOU BOUGHT (CASH),EXAMPLE,Synthetic security,Cash,,,,,-300.00,01/12/2026
