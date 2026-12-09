@@ -1,0 +1,9 @@
+{
+  "name": "subcreep-check",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test test-engine.cjs test-savings.cjs"
+  }
+}
