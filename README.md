@@ -1,6 +1,6 @@
 # SubCreep Check
 
-[![v1.0.1 test record](release-tests.svg)](https://github.com/Pulkittishim/subcreep-check/blob/v1.0.1/REPRODUCIBILITY.md)
+[![v1.0.2 test record](release-tests.svg)](https://github.com/Pulkittishim/subcreep-check/blob/v1.0.2/REPRODUCIBILITY.md)
 
 Find which subscriptions renewed, which prices went up and which charges deserve a second look. Drop a bank CSV, confirm its columns, and review the source rows on your own device. No bank login is needed.
 
@@ -38,6 +38,8 @@ Open `http://127.0.0.1:8000/`. The build creates 28 static pages. `engine.js` re
 ## What the fixtures establish
 
 The thirteen invented CSV fixtures cover twelve new bank/fintech guide families, including separate Fidelity and Schwab examples. `layouts.json` lists the format, source and test expectations. The suite also covers Chase, American Express, Capital One, Bank of America, Apple Card, PayPal and custom inputs. Amounts are compared in integer cents. Ambiguous signs and column mappings require confirmation.
+
+Commas inside a merchant memo can appear in a semicolon- or tab-delimited statement. The parser uses bank headers or date-first transaction rows to identify the separator. An Excel `sep=;` line explicitly selects semicolons, and source-row references include that physical line.
 
 A regular payment can be rent, a transfer or another recurring purchase. An apparent duplicate could be two legitimate purchases. Compare the original rows before changing an account or disputing a charge. Annualized costs project the latest observed cadence.
 
