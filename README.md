@@ -4,7 +4,7 @@ Find which subscriptions renewed, which prices went up and which charges deserve
 
 [Open the free analyzer](https://subcreep-check.pulkitmagesh2021.chatgpt.site/)
 
-![SubCreep Check on a desktop, with the synthetic statement ready to try](https://github.com/user-attachments/assets/00015c8b-139a-4b63-85c7-3ebc5deba23e)
+![SubCreep Check on a desktop, with the synthetic statement ready to try](https://github.com/user-attachments/assets/617c6659-07ea-4172-85a3-7da6d688f202)
 
 ## Try it in one minute
 
@@ -38,5 +38,7 @@ Open `http://127.0.0.1:8000/`. The build creates 28 static pages. `engine.js` re
 The thirteen invented CSV fixtures cover twelve new bank/fintech guide families, including separate Fidelity and Schwab examples. `layouts.json` lists the format, source and test expectations. The suite also covers Chase, American Express, Capital One, Bank of America, Apple Card, PayPal and custom inputs. Amounts are compared in integer cents. Ambiguous signs and column mappings require confirmation.
 
 A regular payment can be rent, a transfer or another recurring purchase. An apparent duplicate could be two legitimate purchases. Compare the original rows before changing an account or disputing a charge. Annualized costs project the latest observed cadence.
+
+Brokerage trades and transfers are excluded from subscription totals. Separate accounts before reviewing a brokerage export. A processor name alone cannot identify a merchant. Select your review candidates before printing to keep the checklist focused on those renewals.
 
 [Reporting an issue](SECURITY.md) · [Contribution guide](CONTRIBUTING.md) · [MIT license](LICENSE)
