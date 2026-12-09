@@ -1,0 +1,8 @@
+Account Statement (synthetic)
+Monthly activity
+,ID,Datetime,Type,Status,Note,From,To,Amount (total),Amount (tip),Amount (tax),Amount (fee),Funding Source,Destination,Beginning Balance,Ending Balance
+,10000,2025-11-07 19:56:00,Payment,Complete,Synthetic payment,Sample customer,Copper Finch Studio,- $14.50,,,,,,,
+,10001,2025-12-07 19:56:00,Payment,Complete,Synthetic payment,Sample customer,Copper Finch Studio,- $14.50,,,,,,,
+,10002,2026-01-07 19:56:00,Payment,Complete,Synthetic payment,Sample customer,Copper Finch Studio,- $14.50,,,,,,,
+,10003,2026-01-10 19:56:00,Payment,Complete,Synthetic payment,Copper Finch Studio,Sample customer,+ $20.00,,,,,,,
+,10004,2026-01-12 19:56:00,Standard Transfer,Complete,Synthetic payment,Sample customer,Copper Finch Studio,- $300.00,,,,,,,
