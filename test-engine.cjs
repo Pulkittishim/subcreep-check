@@ -5,6 +5,37 @@ const E=require("./dist/engine"), fixture=require("./dist/sample");
 const fs=require("node:fs"), path=require("node:path");
 const fixtureDir=__dirname;
 const layouts=JSON.parse(fs.readFileSync(path.join(fixtureDir,"layouts.json"),"utf8"));
+test("punctuation in bank memos preserves CSV and TSV columns and source rows",()=>{
+  for(const separator of [",",";","\t"]){
+    const other=separator===","?";":",";
+    for(const declared of [false,true]){
+      const header=["Date","Description","Amount","Memo"].map(x=>'"'+x+'"').join(separator);
+      const dates=["2026-01-15","2026-02-15","2026-03-15"];
+      const rows=dates.map(d=>[d,"Copper Finch","-9.99",["monthly","north","counter","pickup","paid"].join(other)].join(separator));
+      const preamble=declared?"sep="+separator+"\r\n":"Statement export\r\n";
+      const parsed=E.parseCSV(preamble+[header,...rows].join("\r\n"));
+      assert.deepEqual(parsed.headers,["Date","Description","Amount","Memo"]);
+      assert.deepEqual(parsed.rows.map(r=>r.line),[3,4,5]);
+      const mapping=E.suggest(parsed.headers);
+      assert.equal(E.analyze(parsed,{...mapping,sign:"negative"}).annual,11988);
+    }
+  }
+});
+test("headerless transactions and blank preambles survive delimiter ties",()=>{
+  const rows=["12/01/2025","01/01/2026","02/01/2026"].map(date=>[date,"-2.59","*","1234","ACME, NORTH"].join(";"));
+  const p=E.parseCSV(rows.join("\r\n"));
+  assert.equal(p.headerless,true);
+  assert.deepEqual(p.rows.map(r=>r.line),[1,2,3]);
+  assert.equal(E.analyze(p,E.suggest(p.headers,"Wells Fargo")).annual,3108);
+  const single=E.parseCSV(rows[0]);
+  assert.equal(single.headerless,true);
+  assert.equal(single.rows.length,1);
+  assert.equal(single.rows[0].cells.length,5);
+  const blanks="\r\n".repeat(36);
+  const filed=E.parseCSV(blanks+"Date;Amount;Description\r\n20260101;-2.59;ACME, NORTH");
+  assert.deepEqual(filed.headers,["Date","Amount","Description"]);
+  assert.equal(filed.rows[0].line,38);
+});
 for(const layout of layouts){
   test("synthetic published export layout: "+layout.issuer,()=>{
     const text=E.decodeCSV(fs.readFileSync(path.join(fixtureDir,layout.file)));
