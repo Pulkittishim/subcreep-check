@@ -1,0 +1,68 @@
+[
+  {
+    "file": "wells-fargo.csv",
+    "issuer": "Wells Fargo",
+    "format_reference": "https://sheetful.io/guides/wells-fargo-csv-export"
+  },
+  {
+    "file": "citibank.csv",
+    "issuer": "Citibank",
+    "format_reference": "https://help.finaloop.com/en/articles/9268537-citibank-uploading-transactions-and-statements-to-finaloop"
+  },
+  {
+    "file": "discover.csv",
+    "issuer": "Discover",
+    "format_reference": "https://ledgermatchapp.com/guides/discover-csv-reconciliation/"
+  },
+  {
+    "file": "us-bank.csv",
+    "issuer": "U.S. Bank",
+    "format_reference": "https://marcocostapadilla.github.io/qbo-csv-fixer/us-bank-csv-to-quickbooks-online.html"
+  },
+  {
+    "file": "pnc.csv",
+    "issuer": "PNC",
+    "hint": "PNC",
+    "format_reference": "https://ledgermatchapp.com/guides/pnc-csv-reconciliation/"
+  },
+  {
+    "file": "navy-federal.csv",
+    "issuer": "Navy Federal",
+    "format_reference": "https://marcocostapadilla.github.io/qbo-csv-fixer/navy-federal-csv-to-quickbooks-online.html"
+  },
+  {
+    "file": "usaa.csv",
+    "issuer": "USAA",
+    "format_reference": "https://ledgermatchapp.com/guides/usaa-csv-reconciliation/"
+  },
+  {
+    "file": "sofi.csv",
+    "issuer": "SoFi",
+    "format_reference": "https://csvtoqboconverter.com/banks/"
+  },
+  {
+    "file": "ally.csv",
+    "issuer": "Ally Bank",
+    "format_reference": "https://ledgermatchapp.com/guides/ally-csv-reconciliation/"
+  },
+  {
+    "file": "fidelity.csv",
+    "issuer": "Fidelity",
+    "format_reference": "https://www.tradereferee.com/brokers/fidelity"
+  },
+  {
+    "file": "schwab.csv",
+    "issuer": "Charles Schwab",
+    "format_reference": "https://investi.live/docs/getting-started/import-history"
+  },
+  {
+    "file": "venmo.csv",
+    "issuer": "Venmo",
+    "format_reference": "https://marcocostapadilla.github.io/qbo-csv-fixer/venmo-csv-to-quickbooks-online.html"
+  },
+  {
+    "file": "cash-app.csv",
+    "issuer": "Cash App",
+    "format_reference": "https://marcocostapadilla.github.io/qbo-csv-fixer/cash-app-csv-to-quickbooks-online.html"
+  }
+]
