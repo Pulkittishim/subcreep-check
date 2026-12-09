@@ -1,5 +1,7 @@
 # SubCreep Check
 
+[![v1.0.1 test record](release-tests.svg)](https://github.com/Pulkittishim/subcreep-check/blob/v1.0.1/REPRODUCIBILITY.md)
+
 Find which subscriptions renewed, which prices went up and which charges deserve a second look. Drop a bank CSV, confirm its columns, and review the source rows on your own device. No bank login is needed.
 
 [Open the free analyzer](https://subcreep-check.pulkitmagesh2021.chatgpt.site/)
