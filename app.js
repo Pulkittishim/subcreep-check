@@ -12,12 +12,13 @@
   const notify=s=>{$("status").textContent=s;};
   function discardReport(){
     report=null;selected.clear();
+    document.body.classList.remove("has-report");
     const canvas=$("card");if(canvas){canvas.width=1;canvas.height=1;}
     $("results").replaceChildren();$("results").hidden=true;$("print-sheet").replaceChildren();
     for(const url of blobs)URL.revokeObjectURL(url);blobs.clear();
   }
   function clearAll(message="Statement data cleared from this tab."){
-    ++generation;discardReport();parsed=null;mapping=null;source="";
+    ++generation;discardReport();parsed=null;mapping=null;source="";$("clear").hidden=true;
     $("mapping").replaceChildren();$("mapping").hidden=true;$("file").value="";notify(message);
   }
   function jump(el){el.scrollIntoView({block:"start",behavior:"instant"});}
@@ -34,7 +35,9 @@
     wrap.append(table);return wrap;
   }
   function showMapping(){
-    const panel=$("mapping");panel.hidden=false;panel.replaceChildren();
+    $("clear").hidden=false;
+    const panel=$("mapping"),active=panel.contains(document.activeElement)?document.activeElement.name:"";
+    panel.hidden=false;panel.replaceChildren();
     panel.append(tag("h3","Confirm your columns"),tag("p",source+" · "+parsed.rows.length+" transaction rows. Compare the preview with a purchase you recognize before running the check."));
     const grid=tag("div",undefined,"fields");
     grid.append(select("bank","Statement format",banks.map(b=>[b,b]),mapping.bank,b=>{mapping=SubEngine.suggest(parsed.headers,b);mapping.bank=b;discardReport();showMapping();}));
@@ -48,10 +51,12 @@
     }
     const cur=tag("label","Currency to audit"),code=tag("input");code.name="currencyCode";code.maxLength=3;code.placeholder="USD or file currency";code.value=mapping.currencyCode||"";code.addEventListener("input",()=>{mapping.currencyCode=code.value.trim().toUpperCase();discardReport();});cur.append(code);grid.append(cur);
     panel.append(grid,preview(),btn("run","Confirm columns & run audit",()=>run(true),"primary"));
+    if(active)grid.querySelector('[name="'+CSS.escape(active)+'"]')?.focus({preventScroll:true});
   }
   async function accept(file){
     clearAll("");const ticket=generation;
     if(!file)return;
+    $("clear").hidden=false;
     try{
       if(!/\.csv$/i.test(file.name)||file.size>8*1024*1024)throw Error("Choose a CSV file up to 8 MiB.");
       const data=SubEngine.decodeCSV(await file.arrayBuffer());
@@ -70,23 +75,27 @@
     const el=tag("div",undefined,"row");el.append(tag("strong",title));if(desc)el.append(tag("small",desc));parent.append(el);return el;
   }
   function rawRows(parent,rows){
-    const d=tag("details"),list=tag("div",undefined,"raw");d.append(tag("summary","View "+rows.length+" source rows"));
-    d.addEventListener("toggle",()=>{list.replaceChildren();if(d.open)for(const v of rows)list.append(tag("p",v.date+" · "+money(v.amount,report.currency)+" · "+v.raw+" (row "+v.line+")"));});
+    const d=tag("details"),list=tag("div",undefined,"raw"),currency=report.currency;
+    d.append(tag("summary","View "+rows.length+" source rows"));
+    d.addEventListener("toggle",()=>{list.replaceChildren();if(d.open&&d.isConnected)for(const v of rows)list.append(tag("p",v.date+" · "+money(v.amount,currency)+" · "+v.raw+" (row "+v.line+")"));});
     d.append(list);parent.append(d);
   }
   function download(data,name){
     const url=URL.createObjectURL(data);blobs.add(url);const a=tag("a");a.href=url;a.download=name;a.click();
     setTimeout(()=>{URL.revokeObjectURL(url);blobs.delete(url);},1200);
   }
-  function preparePrint(){
+  function refreshPrint(){
+    if(!report)return;
     const el=$("print-sheet");el.replaceChildren(tag("h1","Subscription cancellation checklist"),tag("p","SubCreep Check · Ranked by annualized cost. Confirm renewal terms with each merchant."));
     const plan=scenario(report,selected);
     if(plan.rows.length)el.append(tag("p","Potential annual savings: "+money(plan.annual,report.currency)+"/yr. Selected renewals only."));
     const list=tag("ol");for(const v of plan.rows.length?plan.rows:ranked(report))list.append(tag("li",v.merchant+" — "+money(v.annual,report.currency)+"/year · "+v.cadence+" · latest "+money(v.amount,report.currency)));
-    el.append(list);window.print();
+    if(list.childElementCount)el.append(list);else el.append(tag("p","No qualifying recurring charges in this statement."));
   }
+  window.addEventListener("beforeprint",refreshPrint);
   function summaries(){
     const out=$("results"),r=report,m=v=>money(v,r.currency);out.hidden=false;
+    document.body.classList.add("has-report");
     out.append(tag("p","Statement findings","kicker"),tag("h2","Your recurring spend"),tag("p","Annualized from the latest charge on each active recurring pattern. Check the original rows before cancelling or disputing anything.","explain"));
     const metrics=tag("div",undefined,"kpis");
     for(const [val,label] of [[m(r.annual),"annualized spend"],[r.recurring.length,"recurring merchants"],[r.hikes.length,"price increases"],[r.duplicates.length,"possible duplicates"]]){const el=tag("div",undefined,"metric");el.append(tag("b",String(val)),tag("span",label));metrics.append(el);}
@@ -108,7 +117,24 @@
     for(const v of r.hikes)item(hikes,v.merchant+" · "+m(v.oldAmount)+" → "+m(v.newAmount),"+"+m(v.change)+" per charge · "+v.percent+" increase · "+m(v.extraAnnual)+" extra per year");
     if(!r.hikes.length)hikes.append(tag("p","No current recurring rate increase detected."));
     const dup=panel("Possible duplicates","Same merchant and amount on the same day or within three days. Check receipts for separate purchases.");
-    for(const v of r.duplicates){const el=item(dup,v.merchant+" · "+m(v.amount),v.dates.join(" / "));rawRows(el,v.rows);}
+    let shown=0;
+    const more=btn("more-duplicates","Show more duplicate pairs",()=>appendPairs(true));
+    const note=tag("p");note.setAttribute("role","status");
+    function appendPairs(moveFocus){
+      const end=Math.min(shown+40,r.duplicates.length);
+      let first;
+      for(;shown<end;shown++){
+        const v=r.duplicates[shown],el=item(dup,v.merchant+" · "+m(v.amount),v.dates.join(" / "));
+        rawRows(el,v.rows);first??=el;
+      }
+      if(r.duplicates.length>40){
+        note.textContent="Showing "+shown+" of "+r.duplicates.length+" possible duplicate pairs.";
+        dup.append(note);
+        if(shown<r.duplicates.length)dup.append(more);else more.remove();
+      }
+      if(moveFocus)first?.querySelector("summary")?.focus();
+    }
+    appendPairs(false);
     if(!r.duplicates.length)dup.append(tag("p","No matching charge pairs in the date window."));
     if(r.annualCandidates.length){const el=panel("Annual renewals to confirm","A single annual-looking charge stays outside projected spend until the cadence is confirmed.");r.annualCandidates.forEach(v=>item(el,v.merchant+" · "+m(v.amount),v.date+" · "+v.raw));}
     if(r.categories.length){const cats=panel("Annualized spend by category");r.categories.forEach(v=>item(cats,v.name,m(v.annual)+" / year"));}
@@ -124,7 +150,7 @@
     const bar=tag("div",undefined,"actions");
     bar.append(btn("download-png","Download PNG",()=>{const current=report;canvas.toBlob(b=>{if(b&&report===current)download(b,"subcreep-summary.png");},"image/png");},"primary"),
       btn("download-csv","Download cancel checklist CSV",()=>download(new Blob([checklist(report,selected)],{type:"text/csv;charset=utf-8"}),"subcreep-cancel-checklist.csv")),
-      btn("print","Print / Save checklist as PDF",preparePrint));
+      btn("print","Print / Save checklist as PDF",()=>{refreshPrint();window.print();}));
     share.append(canvas,lbl,savingsLabel,bar);
   }
   function run(scroll){
@@ -135,7 +161,7 @@
     }catch(e){discardReport();notify(e.message);}
   }
   document.querySelectorAll(".try").forEach(b=>b.addEventListener("click",sample));
-  $("file").addEventListener("change",e=>accept(e.target.files[0]));$("clear").addEventListener("click",()=>clearAll());
+  $("file").addEventListener("change",e=>accept(e.target.files[0]));$("clear").addEventListener("click",()=>{clearAll();$("file").focus();});
   for(const event of ["dragenter","dragover","dragleave","drop"]) $("drop").addEventListener(event,e=>{e.preventDefault();$("drop").classList.toggle("over",event==="dragenter"||event==="dragover");if(event==="drop")accept(e.dataTransfer.files[0]);});
   window.addEventListener("pagehide",()=>clearAll(""));
   if($("trend")){
