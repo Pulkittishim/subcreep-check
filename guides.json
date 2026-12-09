@@ -214,7 +214,7 @@
       "On PayPal’s website, open History, select its download icon and choose Custom. Request a transaction activity report covering the period you want to review.",
       "Choose CSV and generate the report. Download it when available. PayPal allows up to 12 months per activity request.",
       "In a local copy, isolate completed outgoing merchant purchases for a single currency. Exclude transfers between your accounts, funding movements, refunds and reversals from the purchase list. Keep any transaction references separately for reconciliation.",
-      "Use the payee name as merchant and the signed purchase amount. If your report includes Gross, Fee and Net, follow one familiar purchase across the three fields and choose the field that represents the price paid to that merchant."
+      "Select the payee and signed amount. Where Balance Impact is present, a Memo row is informational and the checker skips it. If the underlying card funded the payment, match that card entry separately before counting a purchase."
     ],
     "example": {
       "title": "One payment can leave two records",
@@ -234,6 +234,10 @@
       {
         "title": "PayPal US guide to statements and activity reports",
         "url": "https://www.paypal.com/us/cshelp/article/how-do-i-view-and-download-statements-and-reports-help145"
+      },
+      {
+        "title": "PayPal Activity Download fields and Balance Impact",
+        "url": "https://developer.paypal.com/reports/activity-download/"
       }
     ],
     "related": [
@@ -442,7 +446,7 @@
     "steps": [
       "Sign in to Discover’s card website. Under Activity, choose Search Transactions, enter the beginning and ending dates and run the search.",
       "Use Download above the results. Choose CSV in Download Options and save a local copy.",
-      "Identify a purchase under Trans. Date and match its Amount to your activity. In the documented card layout, charges are positive and payments or credits are negative.",
+      "Check a purchase and a payment in the exported file. The illustrated card layout uses Trans. Date and Post Date, with purchases positive and credits negative. Change the mapping if your file differs.",
       "Use the same date field throughout your review. A purchase made December 31 can post in January; pick the field that answers your question before comparing years."
     ],
     "example": {
@@ -461,12 +465,16 @@
     ],
     "sources": [
       {
-        "title": "Illustrated Discover activity export",
+        "title": "Finaloop’s illustrated Discover card CSV export",
         "url": "https://help.finaloop.com/en/articles/9268607-discover-uploading-transactions-and-statements-to-finaloop"
       },
       {
-        "title": "Discover card amount signs and columns",
-        "url": "https://ledgermatchapp.com/guides/discover-csv-reconciliation/"
+        "title": "Discover’s explanation of posting dates",
+        "url": "https://www.discover.com/credit-cards/card-smarts/what-is-post-date-in-credit-cards/"
+      },
+      {
+        "title": "Independent example of Discover CSV headings and signs",
+        "url": "https://bankxlsx.com/blog/can-i-export-discover-card-transactions-to-csv-or-excel"
       }
     ],
     "related": [
@@ -522,8 +530,8 @@
     "heading": "Audit recurring withdrawals from PNC Spend",
     "description": "Check PNC Spend activity using the separate Withdrawals and Deposits fields. Keep Reserve and Growth transfers from inflating a household spending review.",
     "steps": [
-      "In PNC Online Banking, open Accounts, select the individual Spend or checking account and open Activity. Export each account separately, including each Virtual Wallet account.",
-      "Use Download, choose the comma-delimited format and select the available activity period. Save Reserve and Growth downloads separately if you also review them.",
+      "On the PNC website, select the account you use for purchases and open its posted activity. If your Virtual Wallet includes Spend, Reserve and Growth, start with Spend.",
+      "Look near the transaction list for Download or Export. Select the available period and CSV. Menu labels and date limits can vary; keep each account’s file separate.",
       "When the export has Withdrawals and Deposits, select split-column mode and match each heading. Confirm a purchase and a deposit from your account history.",
       "Review transfers between your own Virtual Wallet accounts separately. A regular transfer into savings can look like a recurring merchant payment if you leave it in the file."
     ],
@@ -543,8 +551,12 @@
     ],
     "sources": [
       {
-        "title": "PNC checking export and Virtual Wallet layouts",
-        "url": "https://ledgermatchapp.com/guides/pnc-csv-reconciliation/"
+        "title": "PNC’s description of Spend, Reserve and Growth",
+        "url": "https://pnc.mediaroom.com/news-releases?item=74221"
+      },
+      {
+        "title": "Independent PNC activity export and CSV field guide",
+        "url": "https://www.scancompte.com/banks/export-pnc-bank-statement"
       }
     ],
     "related": [
@@ -597,8 +609,8 @@
     "description": "Compare cleared USAA charges using the readable description while retaining Original Description for a source-row check.",
     "steps": [
       "On the USAA website, open Accounts and select the checking or savings account that paid the vendor.",
-      "Open the transaction history, use Download Transactions and choose the CSV format. Select the available date range for that account.",
-      "Check Description as the merchant and Amount as the signed value. If your file has Status, compare a cleared purchase with its original description and a pending entry.",
+      "Open the full transaction history on the account page and look for Export or the download icon near the activity list. Select CSV and the available date range. The wording can vary.",
+      "Match a posted purchase and a deposit to the signed Amount before analyzing. Select the description you recognize. Some layouts also include Status or Original Description; if Status is absent, use posted activity only.",
       "Inspect the source rows for a suspected double charge. A pending place-holder that later clears is often one purchase moving through settlement."
     ],
     "example": {
@@ -617,8 +629,12 @@
     ],
     "sources": [
       {
-        "title": "USAA download steps and clearing status",
-        "url": "https://ledgermatchapp.com/guides/usaa-csv-reconciliation/"
+        "title": "USAA’s account-summary and transaction-description FAQ",
+        "url": "https://www.usaa.com/support/banking/managing-deposit-account-summary-page-faq/"
+      },
+      {
+        "title": "Independent walkthrough of the USAA desktop CSV export",
+        "url": "https://fynnap.com/guides/usaa-csv-export"
       }
     ],
     "related": [
@@ -672,11 +688,11 @@
     "bank": "Ally Bank",
     "title": "Ally Bank CSV recurring withdrawal finder",
     "heading": "Find monthly payments in an Ally activity export",
-    "description": "Use the Date, Time, Type and Amount fields in Ally transaction history to separate recurring subscriptions from interest and savings transfers.",
+    "description": "Use Ally’s activity download to review recurring withdrawals and distinguish merchant charges from interest and transfers between your own accounts.",
     "steps": [
       "Sign in to Ally and select the bank account used for payments. Scroll to its transaction history and select the download icon.",
-      "Choose CSV and the available activity dates. Keep the checking account separate from other Ally accounts during the review.",
-      "Map Date, Description and Amount. The separate Time field records the time of day.",
+      "Choose CSV from the download options. Keep the spending account separate from your other Ally accounts.",
+      "Match the date, description and amount in your file to a posted purchase and deposit. If the export includes Time or Type, confirm which column holds the calendar date and which describes the transaction.",
       "Compare type and description for internal transfers or interest. Confirm any cancellation candidate against the original merchant agreement."
     ],
     "example": {
@@ -695,12 +711,8 @@
     ],
     "sources": [
       {
-        "title": "Ally account information and activity downloads",
+        "title": "Ally’s instructions for downloading bank account activity",
         "url": "https://www.ally.com/help/bank/account-information/"
-      },
-      {
-        "title": "Ally CSV time, type and amount columns",
-        "url": "https://ledgermatchapp.com/guides/ally-csv-reconciliation/"
       }
     ],
     "related": [
@@ -717,7 +729,7 @@
     "steps": [
       "At Fidelity, open the account’s Activity & Orders history, set the period, apply it and download the CSV. At Schwab, open Accounts, select History for the intended account, set the period and use Export in CSV format.",
       "Use transaction history for one cash-management account. A Positions report contains holdings, and an orders file can include trades that never executed.",
-      "Confirm the source-specific mapping. Fidelity can label the event Run Date; Schwab uses Date. A merchant debit entry needs a usable merchant description, a cash Amount and a purchase or debit-card Action.",
+      "Confirm the source-specific mapping. Fidelity can use Run Date and Schwab can use Date. The preset looks for a card-specific Action, a merchant description and a cash Amount. A ticker symbol or a generic Purchase action belongs in manual review.",
       "Check which rows were skipped. Trade actions, sales, dividends and generic cash movements are outside this audit. An issuer row that does not identify the merchant needs a look at the original detail."
     ],
     "example": {
@@ -926,7 +938,7 @@
     "steps": [
       "Export enough history to include both anniversaries. U.S. Bank documents up to three years online: open the account’s Transactions tile, use its download icon, set the dates and choose Spreadsheet (.CSV).",
       "Select one account and include several days on either side of last year’s suspected renewal date. Confirm a purchase against the source before analysis.",
-      "Look for the same normalized merchant around 350–380 days apart. Open the source rows to check whether it was the same product and whether the price changed.",
+      "Look for the same merchant 350–380 days apart. The checker needs a repeated amount or a descriptor that indicates recurring billing. For two different amounts with no such label, compare the original records and vendor invoice manually.",
       "If only one annual-looking charge appears, consult the vendor invoice or subscription screen. Save its next billing date from the vendor’s records before deciding whether to cancel."
     ],
     "example": {
