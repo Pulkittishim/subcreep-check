@@ -343,7 +343,7 @@
     }
     return null;
   }
-  function analyze(parsed,mapping){
+  function analyze(parsed,mapping,{includeRows=false}={}){
     const {expenses,skipped,credits,currency,asof}=inspect(parsed,mapping);
     const groups=new Map(), recurring=[],hikes=[],duplicates=[],annualCandidates=[],byCategory=new Map(),bySpend=new Map();
     for(const r of expenses){
@@ -389,7 +389,7 @@
     const categories=[...byCategory].map(([name,annual])=>({name,annual})).sort((a,b)=>b.annual-a.annual||a.name.localeCompare(b.name));
     return {annual,recurring,hikes,duplicates,annualCandidates,categories,top:recurring.map(r=>({name:r.merchant,annual:r.annual})),
       observedSpend:[...bySpend].map(([name,amount])=>({name,amount})).sort((a,b)=>b.amount-a.amount),
-      skipped,credits,expenses:expenses.length,currency,through:asof?.date??"",lastDate:asof?.date??""};
+      ...(includeRows?{rows:expenses}:{}),skipped,credits,expenses:expenses.length,currency,through:asof?.date??"",lastDate:asof?.date??""};
   }
   const api={bankNames,decodeCSV,parseCSV,suggest,analyze,normalizeMerchant,moneyCents,parseDate};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;

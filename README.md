@@ -1,10 +1,12 @@
 # SubCreep Check
 
-[![v1.0.2 test record](release-tests.svg)](https://github.com/Pulkittishim/subcreep-check/blob/v1.0.2/REPRODUCIBILITY.md)
+[![Release test record](release-tests.svg)](REPRODUCIBILITY.md)
 
 Find which subscriptions renewed, which prices went up and which charges deserve a second look. Drop a bank CSV, confirm its columns, and review the source rows on your own device. No bank login is needed.
 
 [Open the free analyzer](https://subcreep-check.pulkitmagesh2021.chatgpt.site/)
+
+For year-end records, [open the freelance expense organizer](https://subcreep-check.pulkitmagesh2021.chatgpt.site/2026-freelancer-expense-csv-categorizer/). Review each purchase, keep personal rows out of the business total, and export the reviewed CSV or print a summary for your accountant.
 
 ![SubCreep Check on a desktop, with the synthetic statement ready to try](https://github.com/user-attachments/assets/617c6659-07ea-4172-85a3-7da6d688f202)
 
@@ -26,7 +28,7 @@ npm test
 python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Open `http://127.0.0.1:8000/`. The build creates 28 static pages. `engine.js` reads and normalizes statement rows. `sample.js` creates the fictional 12-month dataset. `exports.js` draws the share card and produces the checklist with formula-safe cells.
+Open `http://127.0.0.1:8000/`. The build creates 35 static pages. `engine.js` reads and normalizes statement rows. `sample.js` creates the fictional 12-month dataset. `exports.js` draws the share card and produces the checklist with formula-safe cells.
 
 ## Disconnect Wi-Fi and verify 0 network requests in DevTools
 

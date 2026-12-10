@@ -1,5 +1,268 @@
 [
   {
+    "path": "/2026-freelancer-expense-csv-categorizer/",
+    "title": "Freelancer expense CSV categorizer for 2026",
+    "heading": "Organize your 2026 freelance expenses",
+    "description": "Sort purchases into software, travel, supplies and business services on your device. Export the amounts and decisions you want your accountant to review.",
+    "mode": "expense",
+    "steps": [
+      "Open one account’s CSV. Confirm the date, description and purchase sign against a known purchase.",
+      "Choose the review year. Compare suggested categories with receipts and set each row to potentially deductible, personal or needs review.",
+      "Inspect duplicate and price-rise flags before classifying. Download your CSV and keep it with the original statement and receipts."
+    ],
+    "example": {
+      "title": "A printer order with a personal item",
+      "body": "A $54.80 supplies purchase includes paper for a client and a personal notebook. Leave it in Needs review until you can document the split. The tool keeps the original amount."
+    },
+    "faq": [
+      {
+        "q": "Does a software or travel suggestion establish a deduction?",
+        "a": "No. A merchant name cannot establish business purpose. Every row starts in Needs review until you make a decision."
+      },
+      {
+        "q": "Does the tax-prep CSV include my refunds?",
+        "a": "It summarizes mapped purchase amounts and lists the file-wide count of excluded credits. Reconcile refunds, reimbursements and mixed-use receipts separately."
+      }
+    ],
+    "sources": [
+      {
+        "title": "IRS Publication 583 · keeping business records",
+        "url": "https://www.irs.gov/publications/p583"
+      },
+      {
+        "title": "IRS · About Schedule C (Form 1040)",
+        "url": "https://www.irs.gov/forms-pubs/about-schedule-c-form-1040"
+      }
+    ],
+    "related": [
+      "/2026-schedule-c-csv-expense-organizer/",
+      "/credit-card-csv-duplicate-charge-finder/",
+      "/annual-subscription-audit-checklist-2027/"
+    ]
+  },
+  {
+    "path": "/2026-schedule-c-csv-expense-organizer/",
+    "title": "2026 Schedule C CSV expense organizer",
+    "heading": "Prepare a Schedule C expense working paper",
+    "description": "Turn a single account export into a working paper with source rows, review categories and separate personal spending before you meet your preparer.",
+    "mode": "expense",
+    "steps": [
+      "Select one business or mixed-use account. Confirm that the chosen year matches the records you plan to discuss.",
+      "Check recurring software against invoices. Write the business purpose on the supporting record and retain the connection to the source row.",
+      "Mark personal purchases separately. Give the original records and reviewed export to your preparer for decisions on Schedule C treatment."
+    ],
+    "example": {
+      "title": "A receipt settles the question",
+      "body": "Two $24.00 card charges may represent different purchases. Compare both receipts before including either in the business portion of your working paper."
+    },
+    "faq": [
+      {
+        "q": "Does this create or file Schedule C?",
+        "a": "It produces a transaction working paper. Your preparer decides what belongs on the return, including allocations, depreciation and applicable limitations."
+      },
+      {
+        "q": "Can I allocate a mixed-use bill here?",
+        "a": "Each source row keeps its full amount. Keep the decision at Needs review, then document any allowable allocation separately with the receipt."
+      }
+    ],
+    "sources": [
+      {
+        "title": "IRS · About Schedule C (Form 1040)",
+        "url": "https://www.irs.gov/forms-pubs/about-schedule-c-form-1040"
+      },
+      {
+        "title": "IRS Publication 583 · keeping business records",
+        "url": "https://www.irs.gov/publications/p583"
+      }
+    ],
+    "related": [
+      "/2026-freelancer-expense-csv-categorizer/",
+      "/credit-card-csv-duplicate-charge-finder/"
+    ]
+  },
+  {
+    "path": "/mint-alternative-offline-csv/",
+    "title": "Offline CSV alternative for a saved Mint export",
+    "heading": "Revisit your saved Mint transactions",
+    "description": "Review recurring expenses in a saved Mint CSV after the migration to Credit Karma. Work through the transaction type and account fields before comparing charges.",
+    "mode": "",
+    "steps": [
+      "Work from an existing local export. Filter the file to one account and remove duplicate export periods in a copy.",
+      "If amounts are positive for both purchases and income, map Transaction Type and choose the type-based convention. Verify a known debit in the preview.",
+      "Compare the original description for repeat charges. Save a cancellation checklist before clearing the tab."
+    ],
+    "example": {
+      "title": "Positive amounts can run in either direction",
+      "body": "A $19.00 debit and a $19.00 credit are different events. Mapping the debit/credit type keeps the credit out of the gross spending estimate."
+    },
+    "faq": [
+      {
+        "q": "Can this retrieve my Mint account?",
+        "a": "Start with a CSV you already saved or a new statement from your bank. This analyzer has no account connection or historical data retrieval."
+      },
+      {
+        "q": "Can my old Mint category confirm a subscription?",
+        "a": "A category describes a transaction. The analyzer looks for a supported pattern in the dated charges and displays the source rows for your review."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Intuit Credit Karma · information for former Mint users",
+        "url": "https://support.creditkarma.com/articles/en_US/Knowledge/Intuit-Mint-and-Credit-Karma"
+      }
+    ],
+    "related": [
+      "/monarch-money-free-offline-alternative/",
+      "/credit-card-csv-duplicate-charge-finder/"
+    ]
+  },
+  {
+    "path": "/monarch-money-free-offline-alternative/",
+    "title": "Monarch Money alternative for a free offline CSV audit",
+    "heading": "Audit a Monarch export offline",
+    "description": "Use transaction history from one Monarch account to inspect renewals and price increases for free. Keep the CSV review separate from your household budget.",
+    "mode": "",
+    "steps": [
+      "In Monarch’s web app, choose the individual account and download transaction history. A balance-history file lacks the purchase detail needed here.",
+      "Map Date, Merchant and Amount. Check the exported amount sign against a purchase and use a single currency.",
+      "Check the original statement for splits or reimbursements before using merchant totals. Export the cancellation checklist for the renewals you choose."
+    ],
+    "example": {
+      "title": "A household bill and its reimbursement",
+      "body": "A $36.00 software purchase and an $18.00 reimbursement are not an $18.00 renewal. This review uses gross debits. Keep the reimbursement with the shared-bill records."
+    },
+    "faq": [
+      {
+        "q": "Should I export Monarch balances or transactions?",
+        "a": "Choose transactions for one account. A daily balance does not identify which merchant was paid or how much an individual renewal cost."
+      },
+      {
+        "q": "Does this reproduce Monarch’s budgeting or syncing?",
+        "a": "This page covers a narrower task: a one-time local review of your exported transactions. Reopen the tool with a fresh export to inspect a later period."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Monarch Help · download transaction or account history",
+        "url": "https://help.monarch.com/hc/en-us/articles/15526600975764-Downloading-Transaction-or-Account-History"
+      }
+    ],
+    "related": [
+      "/mint-alternative-offline-csv/",
+      "/copilot-money-alternative-no-plaid/",
+      "/annual-subscription-audit-checklist-2027/"
+    ]
+  },
+  {
+    "path": "/copilot-money-alternative-no-plaid/",
+    "title": "Copilot Money alternative without Plaid for CSV reviews",
+    "heading": "Check spending without linking a bank",
+    "description": "Review a bank CSV or previously saved Copilot Money export with no Plaid connection. Trace each suspected renewal to its posted transaction.",
+    "mode": "",
+    "steps": [
+      "Use a bank’s own CSV, or export transactions from Copilot. Prepare one account and currency per file.",
+      "For a Copilot export, keep posted transactions and remove pending or excluded rows in a copy. Choose Name as the merchant, and verify the amount convention.",
+      "Look past processor names. If a card statement hides the vendor, compare the original receipt before deciding what to cancel."
+    ],
+    "example": {
+      "title": "A pending authorization can repeat",
+      "body": "A $12.00 hold can appear beside a settled $12.00 purchase. Audit the posted row after settlement to avoid treating both as a double charge."
+    },
+    "faq": [
+      {
+        "q": "Do I give SubCreep a Plaid token or banking password?",
+        "a": "No. Select a local CSV and confirm the columns. The working review clears when you leave the tab."
+      },
+      {
+        "q": "What if my export contains more than one account mask?",
+        "a": "Filter to one account before using the analyzer. Identical renewals paid by different accounts can otherwise resemble duplicates."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Copilot Money · exporting your transaction data",
+        "url": "https://help.copilot.money/en/articles/5944414-exporting-your-transaction-data"
+      }
+    ],
+    "related": [
+      "/monarch-money-free-offline-alternative/",
+      "/credit-card-csv-duplicate-charge-finder/"
+    ]
+  },
+  {
+    "path": "/credit-card-csv-duplicate-charge-finder/",
+    "title": "Credit card CSV duplicate charge finder",
+    "heading": "Find possible duplicate credit card charges",
+    "description": "Compare matched merchant and amount pairs within three days. Inspect each source line before treating a repeat purchase as a billing error.",
+    "mode": "duplicates",
+    "steps": [
+      "Use posted purchases from one card in one currency. Preserve the original descriptions so both entries can be traced.",
+      "Open both source rows in each flagged pair. Compare dates, amounts, receipts and the final posted statement; same-day repeat purchases can be legitimate.",
+      "Keep a record of unresolved matches. Check your issuer’s instructions and the CFPB’s guidance before taking action."
+    ],
+    "example": {
+      "title": "A coffee purchase can match itself by coincidence",
+      "body": "Two $6.75 purchases on consecutive mornings at the same café can be legitimate. Match the pair to two separate receipts before calling it a duplicate."
+    },
+    "faq": [
+      {
+        "q": "Will this automatically dispute a repeated charge?",
+        "a": "No. It flags candidate pairs so you can compare the underlying records. It never contacts an issuer or changes a bank record."
+      },
+      {
+        "q": "Why can a genuine duplicate be missing?",
+        "a": "Different descriptors, amounts or posting dates outside the three-day window can prevent a match. Generic payment processors can also conceal the merchant identity."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Consumer Financial Protection Bureau · disputing a credit card charge",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-a-charge-on-my-credit-card-bill-en-61/"
+      }
+    ],
+    "related": [
+      "/2026-freelancer-expense-csv-categorizer/",
+      "/annual-subscription-audit-checklist-2027/"
+    ]
+  },
+  {
+    "path": "/annual-subscription-audit-checklist-2027/",
+    "title": "2027 annual subscription audit and cancellation checklist",
+    "heading": "Plan your 2027 renewal review",
+    "description": "Use completed statement periods to rank likely renewals, check the latest price and export a cancellation checklist for the coming year.",
+    "mode": "checklist",
+    "steps": [
+      "Start with a year or more of posted charges on one account. A short file can miss annual renewals.",
+      "Select the recurring charges you may cancel. The estimate uses the latest observed price and the inferred billing frequency, before fees or refunds.",
+      "Download or print the selected checklist. Confirm renewal dates in merchant invoices and save each cancellation confirmation."
+    ],
+    "example": {
+      "title": "A renewal estimate versus a billing date",
+      "body": "A steady $12.00 monthly service contributes $144.00 to a full-year estimate. If you cancel midyear, the actual savings depend on remaining billing periods."
+    },
+    "faq": [
+      {
+        "q": "Can one December charge establish an annual subscription?",
+        "a": "A single annual-looking description can appear as a candidate. It stays outside annualized recurring spend until a supported pattern is found."
+      },
+      {
+        "q": "Does selecting a subscription stop future charges?",
+        "a": "It adds the item to your planning checklist. Complete cancellation through the merchant’s process and retain confirmation."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Federal Trade Commission · subscriptions and negative options",
+        "url": "https://consumer.ftc.gov/articles/getting-and-out-free-trials-auto-renewals-and-negative-option-subscriptions"
+      }
+    ],
+    "related": [
+      "/credit-card-csv-duplicate-charge-finder/",
+      "/2026-freelancer-expense-csv-categorizer/",
+      "/2026-year-end-subscription-audit/"
+    ]
+  },
+  {
     "path": "/chase-csv-subscription-finder/",
     "title": "Chase CSV subscription finder",
     "heading": "Find recurring charges in a Chase CSV",

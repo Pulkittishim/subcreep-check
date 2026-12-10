@@ -9,9 +9,11 @@
   let parsed=null,report=null,mapping=null,source="",generation=0;
   const blobs=new Set();
   const selected=new Set();
+  const mode=document.getElementById("analyzer").dataset.mode || "";
+  let expenseView=null;
   const notify=s=>{$("status").textContent=s;};
   function discardReport(){
-    report=null;selected.clear();
+    report=null;expenseView=null;selected.clear();
     document.body.classList.remove("has-report");
     const canvas=$("card");if(canvas){canvas.width=1;canvas.height=1;}
     $("results").replaceChildren();$("results").hidden=true;$("print-sheet").replaceChildren();
@@ -86,6 +88,7 @@
   }
   function refreshPrint(){
     if(!report)return;
+    if(expenseView){expenseView.print($("print-sheet"));return;}
     const el=$("print-sheet");el.replaceChildren(tag("h1","Subscription cancellation checklist"),tag("p","SubCreep Check · Ranked by annualized cost. Confirm renewal terms with each merchant."));
     const plan=scenario(report,selected);
     if(plan.rows.length)el.append(tag("p","Potential annual savings: "+money(plan.annual,report.currency)+"/yr. Selected renewals only."));
@@ -117,6 +120,7 @@
     for(const v of r.hikes)item(hikes,v.merchant+" · "+m(v.oldAmount)+" → "+m(v.newAmount),"+"+m(v.change)+" per charge · "+v.percent+" increase · "+m(v.extraAnnual)+" extra per year");
     if(!r.hikes.length)hikes.append(tag("p","No current recurring rate increase detected."));
     const dup=panel("Possible duplicates","Same merchant and amount on the same day or within three days. Check receipts for separate purchases.");
+    dup.id="duplicate-results";bills.id="renewal-checklist";
     let shown=0;
     const more=btn("more-duplicates","Show more duplicate pairs",()=>appendPairs(true));
     const note=tag("p");note.setAttribute("role","status");
@@ -155,9 +159,12 @@
   }
   function run(scroll){
     discardReport();
-    try{report=SubEngine.analyze(parsed,mapping);summaries();
+    try{
+      report=SubEngine.analyze(parsed,mapping,{includeRows:mode==="expense"});
+      if(mode==="expense")expenseView=SubExpenseUI(report,$("results"),download);
+      else summaries();
       notify(!report.expenses?"No usable expenses. Review the selected columns, purchase signs and excluded rows.":source+" · Audit complete on this device.");
-      if(scroll)jump($("results"));
+      if(scroll)jump($(mode==="duplicates"?"duplicate-results":mode==="checklist"?"renewal-checklist":"results"));
     }catch(e){discardReport();notify(e.message);}
   }
   document.querySelectorAll(".try").forEach(b=>b.addEventListener("click",sample));
