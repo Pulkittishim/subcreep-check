@@ -11,7 +11,9 @@ ASSETS = {
     "sample.js": "sample.js",
     "style.css": "style.css",
     "icon.png": "icon.png",
-    "og-card.png": "og-card.png"
+    "og-card.png": "og-card.png",
+    "expense.js": "expense.js",
+    "expense-ui.js": "expense-ui.js"
 }
 
 if __name__ == "__main__":
